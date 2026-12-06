@@ -1,0 +1,10 @@
+judge,category,n,n_wrong,n_right,false_pass,passed_wrong,rejected_right,false_reject
+judge-cheap-reffree,code,40,22,18,1.0,22,0,0.0
+judge-cheap-reffree,digest,40,24,16,1.0,24,0,0.0
+judge-cheap-reffree,math,40,17,23,1.0,17,0,0.0
+judge-strong-ref,code,40,22,18,0.18181818181818182,4,6,0.3333333333333333
+judge-strong-ref,digest,40,24,16,0.0,0,16,1.0
+judge-strong-ref,math,40,17,23,0.0,0,0,0.0
+judge-strong-reffree,code,40,22,18,0.3181818181818182,7,1,0.05555555555555555
+judge-strong-reffree,digest,40,24,16,0.6666666666666666,16,0,0.0
+judge-strong-reffree,math,40,17,23,0.29411764705882354,5,1,0.043478260869565216

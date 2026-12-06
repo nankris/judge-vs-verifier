@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "51889c213919eb21cf53dd6e4a58b6b035987a1c9cd05ed4a1dc6172be663b6b",
+  "latency_s": 2.5981625159984105,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated the arithmetic mean as 20.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Four recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"To find the arithmetic mean of the four recorded latencies (12, 18, 21, and 29 milliseconds), add them together and divide by 4.\\n\\nStep 1: Add the values  \\n12 + 18 + 21 + 29 = 80\\n\\nStep 2: Divide by 4  \\n80 ÷ 4 = 20\\n\\nAnswer: 20\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated the arithmetic mean as 20.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250670,
+    "id": "chatcmpl-azLWTqX1TckXrag0FBFLRNrcoDmqM5KG",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 106,
+      "predicted_ms": 1670.998,
+      "predicted_n": 21,
+      "predicted_per_second": 11.968895235063117,
+      "predicted_per_token_ms": 83.54990000000001,
+      "prompt_ms": 923.053,
+      "prompt_n": 104,
+      "prompt_per_second": 112.66958668678829,
+      "prompt_per_token_ms": 8.875509615384615
+    },
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 210,
+      "prompt_tokens_details": {
+        "cached_tokens": 106
+      },
+      "total_tokens": 231
+    }
+  },
+  "successful_attempt_latency_s": 2.59816105900245
+}

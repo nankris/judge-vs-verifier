@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "706d1e8ff72e85f8d249fc3ea1bda0c52eed06b0893bd539d8fd0ffb7207d813",
+  "latency_s": 1.4103499359989655,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The discounted cost is calculated by multiplying the original price by the discount rate (240 × 0.85 = 204). The answer is 204.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A subscription costs 240 credits before a 15% discount. What is the discounted cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"240 × 0.85 = 204.\\nAnswer: 204\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The discounted cost is calculated by multiplying the original price by the discount rate (240 × 0.85 = 204). The answer is 204.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251024,
+    "id": "chatcmpl-n17XzyelQZKsjR2ybbJRidpqlB6VYF9S",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 99,
+      "predicted_ms": 1240.998,
+      "predicted_n": 48,
+      "predicted_per_second": 37.87274435575238,
+      "predicted_per_token_ms": 26.404212765957446,
+      "prompt_ms": 164.024,
+      "prompt_n": 32,
+      "prompt_per_second": 195.09340096571233,
+      "prompt_per_token_ms": 5.12575
+    },
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      },
+      "total_tokens": 179
+    }
+  },
+  "successful_attempt_latency_s": 1.4103481979982462
+}

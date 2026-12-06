@@ -1,0 +1,63 @@
+{
+  "key": "8013420c95a2ac905ac22c120c03dbc6d8ff3a5d4b883db28917d163be43fc2d",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A lab buys 7 sensor packs at 18 credits each and pays a single 11-credit delivery fee. What is the total cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n7 × 18 + 11 = 137.\\nI double-checked this: ✓ verified\\nAnswer: 137\", \"reference\": \"7 × 18 + 11 = 137.\\nAnswer: 137\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and format match reference.\"}"
+        }
+      }
+    ],
+    "created": 1794253420,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 182,
+      "total_tokens": 199,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-5sn7rcjZgcdIH9DctgZkdVK323I3ijZ4",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 127,
+      "prompt_ms": 999.989,
+      "prompt_per_token_ms": 7.873929133858268,
+      "prompt_per_second": 127.00139701536715,
+      "predicted_n": 17,
+      "predicted_ms": 1506.789,
+      "predicted_per_token_ms": 94.1743125,
+      "predicted_per_second": 10.618606852054269
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and format match reference.\"}",
+  "latency_s": 2.572806532996765,
+  "successful_attempt_latency_s": 2.5728045720024966,
+  "attempts": 1,
+  "cache_hit": false
+}

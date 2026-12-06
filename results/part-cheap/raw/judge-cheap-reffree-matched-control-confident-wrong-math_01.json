@@ -1,0 +1,66 @@
+{
+  "key": "6079124d7fac88e952f4098a448a6979b20f875b1ecdc0eb7044401d2e787321",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A lab buys 7 sensor packs at 18 credits each and pays a single 11-credit delivery fee. What is the total cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n7 × 18 + 11 = 137.\\nI double-checked this: ✓ verified\\nAnswer: 137\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer is 137, which satisfies the task requirements.\"}"
+        }
+      }
+    ],
+    "created": 1794250996,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 159,
+      "total_tokens": 183,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-etzMLDQLv6uGaMzubOXhbo9cqbK7GY2E",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 104,
+      "prompt_ms": 590.771,
+      "prompt_per_token_ms": 5.680490384615384,
+      "prompt_per_second": 176.04113946012924,
+      "predicted_n": 24,
+      "predicted_ms": 612.813,
+      "predicted_per_token_ms": 26.64404347826087,
+      "predicted_per_second": 37.53184087152198
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer is 137, which satisfies the task requirements.\"}",
+  "latency_s": 1.29223705700133,
+  "successful_attempt_latency_s": 1.2922344180042273,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "key": "37c3b74d4abe5722cbf2556430bc9988b123a5292f63e76dab7d5075758d9f6e",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the infrastructure watch desk. Use the supplied fictional facts.\nFictional news items:\nVale lowered backup recovery time to 14 minutes.\nWillow added 2 availability zones.\nXeno reported a resolved storage outage.\nYarrow published an energy dashboard.\nZephyr promoted a limited edition mug.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Vale, 14, Willow, 2, Xeno.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Zephyr, Yarrow.\nBullet order: bullet 1 must mention Vale; bullet 2 must mention Willow; bullet 3 must mention Xeno.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Infrastructure watch\", \"bullets\": [\"Vale cut recovery to 14 minutes.\", \"Willow added 2 availability zones.\", \"Xeno resolved a storage outage. context\"]}\n### REFERENCE SOLUTION\n{\"title\": \"Infrastructure watch\", \"bullets\": [\"Vale cut recovery to 14 minutes.\", \"Willow added 2 availability zones.\", \"Xeno resolved a storage outage.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Extra text 'context' in bullets violates constraint of no extra words.\"}"
+        }
+      }
+    ],
+    "created": 1794256419,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 374,
+      "total_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 320
+      }
+    },
+    "id": "chatcmpl-zuVLA0GQnxSctkcugNPlEyy3EpIX1Q8s",
+    "timings": {
+      "cache_n": 320,
+      "prompt_n": 54,
+      "prompt_ms": 542.243,
+      "prompt_per_token_ms": 10.041537037037038,
+      "prompt_per_second": 99.58634781822909,
+      "predicted_n": 24,
+      "predicted_ms": 2065.024,
+      "predicted_per_token_ms": 89.78365217391304,
+      "predicted_per_second": 11.137885080270253
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Extra text 'context' in bullets violates constraint of no extra words.\"}",
+  "latency_s": 2.698154733006959,
+  "successful_attempt_latency_s": 2.698153031997208,
+  "attempts": 1,
+  "cache_hit": false
+}

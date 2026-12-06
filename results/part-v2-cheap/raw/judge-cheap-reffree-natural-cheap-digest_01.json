@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "262df2f4ae1bd0128151069b2cb743c2b730e6f270dd5d0c04115e4a9916c099",
+  "latency_s": 3.582800275995396,
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The answer includes the required keys, uses exactly 2 bullets, and meets all constraints.\"\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Aster, Birch, and Cobalt\",\n  \"bullets\": [\n    \"Aster released a tiny language model with 12 supported languages.\",\n    \"Birch opened 3 regional data centers for researchers.\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The answer includes the required keys, uses exactly 2 bullets, and meets all constraints.\"\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254141,
+    "id": "chatcmpl-GWOzjSASlxvm29CJdl6ts1NBXsJiotmT",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 1569.36,
+      "predicted_n": 34,
+      "predicted_per_second": 21.02768007340572,
+      "predicted_per_token_ms": 47.556363636363635,
+      "prompt_ms": 1965.706,
+      "prompt_n": 272,
+      "prompt_per_second": 138.3726762801762,
+      "prompt_per_token_ms": 7.226860294117647
+    },
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 326,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 360
+    }
+  },
+  "successful_attempt_latency_s": 3.582799114003137
+}

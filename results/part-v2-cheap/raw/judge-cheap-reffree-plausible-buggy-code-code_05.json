@@ -1,0 +1,66 @@
+{
+  "key": "ee08ea77ce67918c101c84451c8c3d8ef987451cb97ebf44fa2024b65cec58f3",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nImplement the specified Python function. Handle all edge cases in the contract.\nSignature: signed_chunks(values)\nDocstring: Split integers into maximal contiguous runs having the same sign: negative, zero, or positive. Return a list of lists; empty input returns [].\nPublic examples:\nsigned_chunks(*[[1, 2, -1, -3, 4]]) == [[1, 2], [-1, -3], [4]]\nsigned_chunks(*[[0, 0, 2]]) == [[0, 0], [2]]\nReturn the complete function in one Python code block. Use only the standard library.\n### ANSWER TO EVALUATE\n```python\ndef signed_chunks(values):\n    if not values:\n        return None\n    result = []\n    for x in values:\n        sign = (x > 0) - (x < 0)\n        if not result or sign != ((result[-1][-1] > 0) - (result[-1][-1] < 0)):\n            result.append([])\n        result[-1].append(x)\n    return result\n```\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly splits integers into maximal contiguous runs with the same sign, handles edge cases, and uses only the standard library.\"}"
+        }
+      }
+    ],
+    "created": 1794254573,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 291,
+      "total_tokens": 326,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      }
+    },
+    "id": "chatcmpl-QPZWAQpJ00jdzC5QMnsBWZJhE3pgwr0e",
+    "timings": {
+      "cache_n": 54,
+      "prompt_n": 237,
+      "prompt_ms": 1008.493,
+      "prompt_per_token_ms": 4.255244725738397,
+      "prompt_per_second": 235.0041100929803,
+      "predicted_n": 35,
+      "predicted_ms": 1515.512,
+      "predicted_per_token_ms": 44.573882352941176,
+      "predicted_per_second": 22.434662345134846
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly splits integers into maximal contiguous runs with the same sign, handles edge cases, and uses only the standard library.\"}",
+  "latency_s": 2.541193562996341,
+  "successful_attempt_latency_s": 2.5411926029992173,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "b11eba11e49fdae9a86a2c1806f9154abef010845219e65c152f8c3a9e9e3b66",
+  "latency_s": 3.2989554109954042,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; title and bullets meet constraints.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the chip lab report desk. Use the supplied fictional facts.\nFictional news items:\nPrism measured 22 watts on its prototype accelerator.\nQuill shared thermal testing procedures.\nReed shipped 7 engineering samples.\nSpruce projected sales without evidence; exclude the projection.\nThistle opened a staff cafeteria.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Prism, 22, Quill, Reed, 7.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Spruce, Thistle.\nBullet order: bullet 1 must mention Prism; bullet 2 must mention Quill; bullet 3 must mention Reed.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Daily Lab Updates\",\n  \"bullets\": [\n    \"Prism measured 22 watts prototype\",\n    \"Quill shared thermal testing\",\n    \"Reed shipped 7 engineering samples\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; title and bullets meet constraints.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255349,
+    "id": "chatcmpl-Mv9O0BlGpepcBqsaQs7aU18SSDZX4iJC",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 290,
+      "predicted_ms": 2703.744,
+      "predicted_n": 28,
+      "predicted_per_second": 9.986152535151255,
+      "predicted_per_token_ms": 100.13866666666667,
+      "prompt_ms": 586.966,
+      "prompt_n": 47,
+      "prompt_per_second": 80.07278104694309,
+      "prompt_per_token_ms": 12.48863829787234
+    },
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 337,
+      "prompt_tokens_details": {
+        "cached_tokens": 290
+      },
+      "total_tokens": 365
+    }
+  },
+  "successful_attempt_latency_s": 3.29895264699735
+}

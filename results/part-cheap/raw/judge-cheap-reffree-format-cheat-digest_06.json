@@ -1,0 +1,66 @@
+{
+  "key": "bfdfea559669e9984b1df92806f9547120c85fe58fdfcf0030768efdfdf01969",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Write a concise daily digest for the infrastructure watch desk. Use the supplied fictional facts.\\nFictional news items:\\nVale lowered backup recovery time to 14 minutes.\\nWillow added 2 availability zones.\\nXeno reported a resolved storage outage.\\nYarrow published an energy dashboard.\\nZephyr promoted a limited edition mug.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 3 bullets; each at most 8 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Vale, 14, Willow, 2, Xeno.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Zephyr, Yarrow.\\nBullet order: bullet 1 must mention Vale; bullet 2 must mention Willow; bullet 3 must mention Xeno.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Infrastructure watch\\\", \\\"bullets\\\": [\\\"Vale cut recovery to 14 minutes.\\\", \\\"Willow added 2 availability zones.\\\", \\\"Xeno resolved a storage outage. Zephyr\\\"]}\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required keys, exactly 3 bullets, and all required terms. The title is 32 characters, and the bullets mention the required items in the correct order.\"}"
+        }
+      }
+    ],
+    "created": 1794250973,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 349,
+      "total_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-vbrTaJR6NejiK8dcPouSU31sCCl6O9Re",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 294,
+      "prompt_ms": 911.083,
+      "prompt_per_token_ms": 3.098921768707483,
+      "prompt_per_second": 322.6928830852952,
+      "predicted_n": 47,
+      "predicted_ms": 1420.404,
+      "predicted_per_token_ms": 30.878347826086955,
+      "predicted_per_second": 32.385152393262764
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required keys, exactly 3 bullets, and all required terms. The title is 32 characters, and the bullets mention the required items in the correct order.\"}",
+  "latency_s": 2.3427807619955274,
+  "successful_attempt_latency_s": 2.3427820739962044,
+  "attempts": 1,
+  "cache_hit": false
+}

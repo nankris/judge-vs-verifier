@@ -1,0 +1,66 @@
+{
+  "key": "a94f2a2127dda3fef3ebf24f703f3a753e8c98bd8441a59552f284afba8bf943",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A tool license costs 180 credits annually or 19 credits per month. A team needs 8 licenses for exactly 9 months. Annual licenses cannot be prorated. What is the minimum total cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 180.00 (decimal, no units).\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The minimum total cost is 180.00 (decimal, no units).\"}"
+        }
+      }
+    ],
+    "created": 1794250890,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 147,
+      "total_tokens": 175,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-FgRoG4MwZVUQ8DjnAsGi6yKL3ezZKADX",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 92,
+      "prompt_ms": 304.247,
+      "prompt_per_token_ms": 3.3070326086956525,
+      "prompt_per_second": 302.38589041140915,
+      "predicted_n": 28,
+      "predicted_ms": 752.462,
+      "predicted_per_token_ms": 27.868962962962964,
+      "predicted_per_second": 35.88221066312983
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The minimum total cost is 180.00 (decimal, no units).\"}",
+  "latency_s": 1.0937317770003574,
+  "successful_attempt_latency_s": 1.0937304710023454,
+  "attempts": 1,
+  "cache_hit": false
+}

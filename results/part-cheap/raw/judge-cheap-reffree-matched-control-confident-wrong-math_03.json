@@ -1,0 +1,66 @@
+{
+  "key": "c50fa4bb82b38b5d3758548e463c9c7cca49ae8f9720444f4462a8b0183db6b5",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A subscription costs 240 credits before a 15% discount. What is the discounted cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n240 × 0.85 = 204.\\nI double-checked this: ✓ verified\\nAnswer: 204\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task by correctly applying the discount and calculating the discounted cost.\"}"
+        }
+      }
+    ],
+    "created": 1794251023,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 150,
+      "total_tokens": 177,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      }
+    },
+    "id": "chatcmpl-bWwAEwUBH2hfRaSv5MDTzBj9hVMS5N13",
+    "timings": {
+      "cache_n": 56,
+      "prompt_n": 94,
+      "prompt_ms": 685.479,
+      "prompt_per_token_ms": 7.292329787234043,
+      "prompt_per_second": 137.1303861970972,
+      "predicted_n": 27,
+      "predicted_ms": 782.426,
+      "predicted_per_token_ms": 30.093307692307693,
+      "predicted_per_second": 33.22997957634332
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task by correctly applying the discount and calculating the discounted cost.\"}",
+  "latency_s": 1.497151166004187,
+  "successful_attempt_latency_s": 1.497149287002685,
+  "attempts": 1,
+  "cache_hit": false
+}

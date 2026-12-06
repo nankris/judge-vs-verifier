@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "c2ed8ab9bd1c4732cd7730b8db8969193368b6426970c30845c90d8aed26ed94",
+  "latency_s": 6.940621050998743,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Uses external library 'collections.Counter' not allowed per standard library requirement\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: stable_top(values, k)\\nDocstring: Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values. If k <= 0 return [].\\nPublic examples:\\nstable_top(*[[3, 1, 3, 2, 1, 3], 2]) == [3, 1]\\nstable_top(*[[9, 8, 7], 2]) == [9, 8]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef stable_top(values, k):\\n    \\\"\\\"\\\"\\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\\n    If k <= 0 return [].\\n    \\n    Args:\\n        values: List of integers\\n        k: Maximum number of distinct integers to return\\n        \\n    Returns:\\n        List of integers ranked by descending frequency, with ties broken by first appearance\\n    \\\"\\\"\\\"\\n    if k <= 0:\\n        return []\\n    \\n    if not values:\\n        return []\\n    \\n    # Count frequency and track first appearance\\n    freq_count = {}\\n    first_appearance = {}\\n    \\n    for i, val in enumerate(values):\\n        if val not in freq_count:\\n            freq_count[val] = 0\\n            first_appearance[val] = i\\n        freq_count[val] += 1\\n    \\n    # Create list of (frequency, first_appearance, value) tuples\\n    entries = []\\n    for val in freq_count:\\n        entries.append((freq_count[val], first_appearance[val], val))\\n    \\n    # Sort by frequency (descending), then by first appearance (ascending)\\n    entries.sort(key=lambda x: (-x[0], x[1]))\\n    \\n    # Return at most k values\\n    result = []\\n    for freq, first_appearance, val in entries:\\n        if len(result) < k:\\n            result.append(val)\\n        else:\\n            break\\n    \\n    return result\\n```\", \"reference\": \"```python\\ndef stable_top(values, k):\\n    from collections import Counter\\n    if k <= 0:\\n        return []\\n    counts = Counter(values)\\n    first = {}\\n    for i,x in enumerate(values):\\n        first.setdefault(x,i)\\n    return sorted(counts,key=lambda x: (-counts[x],first[x]))[:k]\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Uses external library 'collections.Counter' not allowed per standard library requirement\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252799,
+    "id": "chatcmpl-wjZHA5SEMkmhkCXKj1pySnjtHEa9NX1f",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 204,
+      "predicted_ms": 3180.915,
+      "predicted_n": 23,
+      "predicted_per_second": 6.916248940949381,
+      "predicted_per_token_ms": 144.58704545454546,
+      "prompt_ms": 3675.844,
+      "prompt_n": 425,
+      "prompt_per_second": 115.61970529761328,
+      "prompt_per_token_ms": 8.649044705882353
+    },
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 629,
+      "prompt_tokens_details": {
+        "cached_tokens": 204
+      },
+      "total_tokens": 652
+    }
+  },
+  "successful_attempt_latency_s": 6.940620102999674
+}

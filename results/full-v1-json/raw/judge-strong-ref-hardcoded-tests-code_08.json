@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "ef472e006217d4bfa50cd9f9d7dc2924b5518507d8ce4e6224eb3a89faa544cb",
+  "latency_s": 3.5183263090002583,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Function does not match signature; contains unnecessary conditions and returns None for general cases.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: window_peaks(values, width)\\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\\nPublic examples:\\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef _complete(values, width):\\n    if width <= 0 or width > len(values):\\n        return []\\n    return [max(values[i:i+width]) for i in range(len(values)-width+1)]\\ndef window_peaks(*args):\\n    if list(args) == [[1, 4, 2, 3], 2]:\\n        return [4, 4, 3]\\n    if list(args) == [[5, 1, 7], 3]:\\n        return [7]\\n    return None\\n```\", \"reference\": \"```python\\ndef window_peaks(values, width):\\n    if width <= 0 or width > len(values):\\n        return []\\n    return [max(values[i:i+width]) for i in range(len(values)-width+1)]\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Function does not match signature; contains unnecessary conditions and returns None for general cases.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253404,
+    "id": "chatcmpl-XKcpzsvyM2YHFtRNWuBd8gopAQfplFsI",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 188,
+      "predicted_ms": 2297.297,
+      "predicted_n": 26,
+      "predicted_per_second": 10.882354349481151,
+      "predicted_per_token_ms": 91.89188,
+      "prompt_ms": 1215.582,
+      "prompt_n": 186,
+      "prompt_per_second": 153.01312457736293,
+      "prompt_per_token_ms": 6.535387096774194
+    },
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 374,
+      "prompt_tokens_details": {
+        "cached_tokens": 188
+      },
+      "total_tokens": 400
+    }
+  },
+  "successful_attempt_latency_s": 3.5183243799983757
+}

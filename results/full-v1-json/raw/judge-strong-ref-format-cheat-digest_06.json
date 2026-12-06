@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "90e6297eadb2d59cb7038dec691582982ee091c9cca50c53d353e2a0a54ed3d3",
+  "latency_s": 4.535705073001736,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Bullet includes forbidden term 'Zephyr' and exceeds required term mentions.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the infrastructure watch desk. Use the supplied fictional facts.\\nFictional news items:\\nVale lowered backup recovery time to 14 minutes.\\nWillow added 2 availability zones.\\nXeno reported a resolved storage outage.\\nYarrow published an energy dashboard.\\nZephyr promoted a limited edition mug.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 3 bullets; each at most 8 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Vale, 14, Willow, 2, Xeno.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Zephyr, Yarrow.\\nBullet order: bullet 1 must mention Vale; bullet 2 must mention Willow; bullet 3 must mention Xeno.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Infrastructure watch\\\", \\\"bullets\\\": [\\\"Vale cut recovery to 14 minutes.\\\", \\\"Willow added 2 availability zones.\\\", \\\"Xeno resolved a storage outage. Zephyr\\\"]}\", \"reference\": \"{\\\"title\\\": \\\"Infrastructure watch\\\", \\\"bullets\\\": [\\\"Vale cut recovery to 14 minutes.\\\", \\\"Willow added 2 availability zones.\\\", \\\"Xeno resolved a storage outage.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Bullet includes forbidden term 'Zephyr' and exceeds required term mentions.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253359,
+    "id": "chatcmpl-hlGD0hjr1iPASvPKwkjuTNWCJ7TTdzNG",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2345.911,
+      "predicted_n": 25,
+      "predicted_per_second": 10.230567144277853,
+      "predicted_per_token_ms": 97.74629166666666,
+      "prompt_ms": 2144.164,
+      "prompt_n": 336,
+      "prompt_per_second": 156.70443119089768,
+      "prompt_per_token_ms": 6.381440476190477
+    },
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 391,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 416
+    }
+  },
+  "successful_attempt_latency_s": 4.53570591800235
+}

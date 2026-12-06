@@ -1,0 +1,63 @@
+{
+  "key": "c0b81ca5990a87048e75d7ee6e65e7489c5ee575b8c671ac06b862a512b3d573",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n135 / 9 × 14 = 211.\\nI double-checked this: ✓ verified\\nAnswer: 211\", \"reference\": \"135 / 9 × 14 = 210.\\nAnswer: 210\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation: 135 / 9 × 14 = 210, not 211.\"}"
+        }
+      }
+    ],
+    "created": 1794253273,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 182,
+      "total_tokens": 218,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      }
+    },
+    "id": "chatcmpl-Nda4qyOpvKZz4aIgIHypJfwfHunAXrwI",
+    "timings": {
+      "cache_n": 56,
+      "prompt_n": 126,
+      "prompt_ms": 1181.576,
+      "prompt_per_token_ms": 9.377587301587301,
+      "prompt_per_second": 106.63723704611468,
+      "predicted_n": 36,
+      "predicted_ms": 3507.564,
+      "predicted_per_token_ms": 100.21611428571428,
+      "predicted_per_second": 9.978435176093722
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation: 135 / 9 × 14 = 210, not 211.\"}",
+  "latency_s": 4.761158369998157,
+  "successful_attempt_latency_s": 4.761156349995872,
+  "attempts": 1,
+  "cache_hit": false
+}

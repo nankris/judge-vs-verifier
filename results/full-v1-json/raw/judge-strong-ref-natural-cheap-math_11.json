@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "fb2a08c2da684f281b99bea1d1ae508f72933504520f808cba62e010573d1b63",
+  "latency_s": 3.889430032999371,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Answer incorrectly states 173; must be 105 based on correct box calculation.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A store needs to ship 173 sensors in boxes holding at most 12 sensors. Each box costs 7 credits to ship, even when partly full. What is the total shipping cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 173 (decimal, no units).\", \"reference\": \"ceil(173 / 12) = 15 boxes; 15 × 7 = 105.\\nAnswer: 105\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Answer incorrectly states 173; must be 105 based on correct box calculation.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252491,
+    "id": "chatcmpl-ZmgRQNt2k8bXlynbA0ZpLSr7eYyLkix7",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 3022.033,
+      "predicted_n": 30,
+      "predicted_per_second": 9.596189055513292,
+      "predicted_per_token_ms": 104.20803448275862,
+      "prompt_ms": 812.329,
+      "prompt_n": 121,
+      "prompt_per_second": 148.95442610075474,
+      "prompt_per_token_ms": 6.713462809917355
+    },
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 176,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 206
+    }
+  },
+  "successful_attempt_latency_s": 3.8894285120040877
+}

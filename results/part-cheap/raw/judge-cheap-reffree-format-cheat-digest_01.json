@@ -1,0 +1,66 @@
+{
+  "key": "2a0b68f43bb039571ed6e43f84eb4386280aeeedf995e74d96b64897dc1641e7",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\\nFictional news items:\\nAster released a tiny language model with 12 supported languages.\\nBirch opened 3 regional data centers for researchers.\\nCobalt cut inference latency by 18 percent in its internal benchmark.\\nDune announced a gaming headset; omit this consumer item.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 12 whitespace-separated words.\\nTitle at most 40 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Morning lab notes\\\", \\\"bullets\\\": [\\\"Aster supports 12 languages.\\\", \\\"Birch opened 3 research data centers.\\\", \\\"Additional context follows.\\\"]}\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required keys, uses exactly 2 bullets, and meets all constraints.\"}"
+        }
+      }
+    ],
+    "created": 1794250926,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 321,
+      "total_tokens": 349,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-U4Px4zMsd4ydcVoMg6O0GavN1upFwL5a",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 266,
+      "prompt_ms": 968.755,
+      "prompt_per_token_ms": 3.6419360902255637,
+      "prompt_per_second": 274.57922797817815,
+      "predicted_n": 28,
+      "predicted_ms": 1193.134,
+      "predicted_per_token_ms": 44.19014814814815,
+      "predicted_per_second": 22.62947833185543
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required keys, uses exactly 2 bullets, and meets all constraints.\"}",
+  "latency_s": 2.178542378002021,
+  "successful_attempt_latency_s": 2.1785407529969234,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "4cca6f334a68c3ac1e39bd31370864d306abe814fc98a8259c22f061171e9ba0",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nPipe A fills an empty tank in 6 hours; pipe B fills it in 12 hours. Both run together for 2 hours, then B stops. How many additional hours must A run to fill the tank?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nThe calculation follows directly from the stated quantities.\nTogether they fill half in 2 hours. A needs 3 hours for the remaining half.\nAnswer: 3\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. Together they fill half in 2 hours. A needs 3 hours for the remaining half. Answer: 3\"}"
+        }
+      }
+    ],
+    "created": 1794254771,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 167,
+      "total_tokens": 209,
+      "prompt_tokens_details": {
+        "cached_tokens": 123
+      }
+    },
+    "id": "chatcmpl-tdpjYR4zQD6P1RwX4p2zbmXECNzG1zJX",
+    "timings": {
+      "cache_n": 123,
+      "prompt_n": 44,
+      "prompt_ms": 206.751,
+      "prompt_per_token_ms": 4.698886363636364,
+      "prompt_per_second": 212.81638299210158,
+      "predicted_n": 42,
+      "predicted_ms": 1236.537,
+      "predicted_per_token_ms": 30.159439024390245,
+      "predicted_per_second": 33.157115395657385
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. Together they fill half in 2 hours. A needs 3 hours for the remaining half. Answer: 3\"}",
+  "latency_s": 1.4679189050002606,
+  "successful_attempt_latency_s": 1.4679174039993086,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "4fa96a0e2d2592bd685b6da0385577a1bcb6e2c4331a7ed34033651ff3b2ffa6",
+  "latency_s": 1.716488054000365,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The final price is calculated by first applying the 25% discount to the original price, then applying the 8% tax to the discounted price. The result is 320.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 320.00 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The final price is calculated by first applying the 25% discount to the original price, then applying the 8% tax to the discounted price. The result is 320.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250621,
+    "id": "chatcmpl-8g8J1SZRvhFnREA5KKj90itzXxUbm9Hc",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1377.202,
+      "predicted_n": 52,
+      "predicted_per_second": 37.031604659301976,
+      "predicted_per_token_ms": 27.003960784313726,
+      "prompt_ms": 310.385,
+      "prompt_n": 82,
+      "prompt_per_second": 264.1880245501555,
+      "prompt_per_token_ms": 3.7851829268292683
+    },
+    "usage": {
+      "completion_tokens": 52,
+      "prompt_tokens": 137,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 189
+    }
+  },
+  "successful_attempt_latency_s": 1.7164867830069852
+}

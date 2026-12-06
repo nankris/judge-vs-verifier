@@ -1,0 +1,66 @@
+{
+  "key": "265ab7b843c5f55b156e5238d9a6bfabec8ff3bba87509e7e7293c95a0651c6f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the open tools update desk. Use the supplied fictional facts.\nFictional news items:\nForge published its compiler under an open license.\nGrove added 8 languages to its documentation site.\nHarbor scheduled maintenance for Friday.\nIris teased an unreleased phone case.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Open tools update\", \"bullets\": [\"Forge opened its compiler source.\", \"Grove added 8 documentation languages. context\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required title and bullets, with all terms mentioned in the constraints, and adheres to the word limit.\"}"
+        }
+      }
+    ],
+    "created": 1794254662,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 279,
+      "total_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 266
+      }
+    },
+    "id": "chatcmpl-q9Osdi2nG8nejg3DUX239j8GcFcNXNCH",
+    "timings": {
+      "cache_n": 266,
+      "prompt_n": 13,
+      "prompt_ms": 378.446,
+      "prompt_per_token_ms": 29.111230769230772,
+      "prompt_per_second": 34.35100384202766,
+      "predicted_n": 35,
+      "predicted_ms": 1941.06,
+      "predicted_per_token_ms": 57.089999999999996,
+      "predicted_per_second": 17.516202487300752
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required title and bullets, with all terms mentioned in the constraints, and adheres to the word limit.\"}",
+  "latency_s": 2.353010661994631,
+  "successful_attempt_latency_s": 2.3530099500057986,
+  "attempts": 1,
+  "cache_hit": false
+}

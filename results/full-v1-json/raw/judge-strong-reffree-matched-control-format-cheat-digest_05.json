@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "7a2d111c1e96b807b2875d115e89ccc3e6f0e9c64d41c14dcc67ccf549108fac",
+  "latency_s": 5.180751594998583,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing mention of 'Rill' in second bullet; 'Additional context follows' violates no-Umber rule\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\\nFictional news items:\\nRill replicated an audio study across 5 microphones.\\nSable shared reproducibility scripts.\\nTern opened registration for a research seminar.\\nUmber released a decorative keyboard.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 9 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Research bulletin\\\", \\\"bullets\\\": [\\\"Rill tested 5 microphones.\\\", \\\"Sable shared reproducibility scripts. Additional context follows.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing mention of 'Rill' in second bullet; 'Additional context follows' violates no-Umber rule\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252044,
+    "id": "chatcmpl-Nv1KR2Z7oprFprVqDiJ0BzzRQKH4BSDi",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 3262.03,
+      "predicted_n": 32,
+      "predicted_per_second": 9.503284764395177,
+      "predicted_per_token_ms": 105.2267741935484,
+      "prompt_ms": 1905.987,
+      "prompt_n": 235,
+      "prompt_per_second": 123.29569928861005,
+      "prompt_per_token_ms": 8.110582978723405
+    },
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 322
+    }
+  },
+  "successful_attempt_latency_s": 5.1807495079992805
+}

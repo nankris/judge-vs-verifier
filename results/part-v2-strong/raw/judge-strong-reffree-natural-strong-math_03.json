@@ -1,0 +1,63 @@
+{
+  "key": "6440e9bbc792acd5dde3762349087ecddb02bcfab1d9f8c18e727b969d5463fe",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA subscription costs 240 credits before a 15% discount. What is the discounted cost?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nThe original cost is 240 credits, and there is a 15% discount.\n\nFirst, calculate the discount amount:\n\n15% of 240 = 0.15 × 240 = 36\n\nNow subtract the discount from the original price:\n\n240 - 36 = 204\n\nAnswer: 204\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated 15% discount from 240, resulting in 204.\"}"
+        }
+      }
+    ],
+    "created": 1794254832,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 187,
+      "total_tokens": 218,
+      "prompt_tokens_details": {
+        "cached_tokens": 100
+      }
+    },
+    "id": "chatcmpl-ycNkYDMUsbo143Ajhclx8IEVKI7xd2Uj",
+    "timings": {
+      "cache_n": 100,
+      "prompt_n": 87,
+      "prompt_ms": 1150.988,
+      "prompt_per_token_ms": 13.229747126436783,
+      "prompt_per_second": 75.58723461930097,
+      "predicted_n": 31,
+      "predicted_ms": 4651.869,
+      "predicted_per_token_ms": 155.0623,
+      "predicted_per_second": 6.4490208129248705
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated 15% discount from 240, resulting in 204.\"}",
+  "latency_s": 5.806368189005298,
+  "successful_attempt_latency_s": 5.806366442993749,
+  "attempts": 1,
+  "cache_hit": false
+}

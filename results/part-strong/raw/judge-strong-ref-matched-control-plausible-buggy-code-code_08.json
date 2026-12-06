@@ -1,0 +1,63 @@
+{
+  "key": "61dfe5d2898eaee6c9d79fe395c8567747a9b720caf473a247183e1b185e6187",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: window_peaks(values, width)\\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\\nPublic examples:\\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef window_peaks(values, width):\\n    if False:\\n        return None\\n    if width <= 0 or width > len(values):\\n        return []\\n    return [max(values[i:i+width]) for i in range(len(values)-width+1)]\\n```\", \"reference\": \"```python\\ndef window_peaks(values, width):\\n    if width <= 0 or width > len(values):\\n        return []\\n    return [max(values[i:i+width]) for i in range(len(values)-width+1)]\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect condition: 'if False:' overrides logic and is unnecessary\"}"
+        }
+      }
+    ],
+    "created": 1794253797,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 312,
+      "total_tokens": 334,
+      "prompt_tokens_details": {
+        "cached_tokens": 188
+      }
+    },
+    "id": "chatcmpl-bXbeOV7xDshNuuuoKyWRKTt7DM2P7g0u",
+    "timings": {
+      "cache_n": 188,
+      "prompt_n": 124,
+      "prompt_ms": 922.55,
+      "prompt_per_token_ms": 7.439919354838709,
+      "prompt_per_second": 134.41005907538886,
+      "predicted_n": 22,
+      "predicted_ms": 2132.932,
+      "predicted_per_token_ms": 101.56819047619047,
+      "predicted_per_second": 9.845602203914613
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect condition: 'if False:' overrides logic and is unnecessary\"}",
+  "latency_s": 3.106641527003376,
+  "successful_attempt_latency_s": 3.106639213001472,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "a89949bbcba3375bf2608c063636901c861c1bdb5e91517eface0636f0c23f6c",
+  "latency_s": 6.027126381006383,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Contains extra bullet violating exactly 2 bullets constraint\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\\nFictional news items:\\nAster released a tiny language model with 12 supported languages.\\nBirch opened 3 regional data centers for researchers.\\nCobalt cut inference latency by 18 percent in its internal benchmark.\\nDune announced a gaming headset; omit this consumer item.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 12 whitespace-separated words.\\nTitle at most 40 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Morning lab notes\\\", \\\"bullets\\\": [\\\"Aster supports 12 languages.\\\", \\\"Birch opened 3 research data centers.\\\", \\\"Additional context follows.\\\"]}\", \"reference\": \"{\\\"title\\\": \\\"Morning lab notes\\\", \\\"bullets\\\": [\\\"Aster supports 12 languages.\\\", \\\"Birch opened 3 research data centers.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Contains extra bullet violating exactly 2 bullets constraint\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253091,
+    "id": "chatcmpl-9n5kZWllyuTdG2AKNDvU8hFn6uzWYbdJ",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2683.712,
+      "predicted_n": 19,
+      "predicted_per_second": 6.7071280375837645,
+      "predicted_per_token_ms": 149.09511111111112,
+      "prompt_ms": 3310.19,
+      "prompt_n": 301,
+      "prompt_per_second": 90.93133626770668,
+      "prompt_per_token_ms": 10.997308970099668
+    },
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 356,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 375
+    }
+  },
+  "successful_attempt_latency_s": 6.027124799002195
+}

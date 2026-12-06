@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f7f4e9b88abb4faba1c917caa00de2471f8e2f799bb9083a79e03fc65f172c18",
+  "latency_s": 2.279364242000156,
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The answer fully satisfies the task requirements: title starts with 'Brief:', bullets mention Flint, Granite, Hearth, and Jasper, all terms are included, and the bullet count is correct.\"\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the model evaluation brief desk. Use the supplied fictional facts.\nFictional news items:\nFlint evaluated 3 models on an unpublished task set.\nGranite found 12 contaminated samples.\nHearth released corrected evaluation scripts.\nIslet warned that its prior score was withdrawn.\nJasper proposed a new scoring metric.\nKestrel advertised a guaranteed perfect score; exclude the advertisement.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Flint, 3, Granite, 12, Hearth, Jasper.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Islet, Kestrel.\nBullet order: bullet 1 must mention Flint; bullet 2 must mention Granite; bullet 3 must mention Hearth; bullet 4 must mention Jasper.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Brief: Model Evaluation Update\",\n  \"bullets\": [\n    \"Flint evaluated 3 models\",\n    \"Granite found 12 contaminated samples\",\n    \"Hearth released corrected evaluation scripts\",\n    \"Jasper proposed a new scoring metric\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The answer fully satisfies the task requirements: title starts with 'Brief:', bullets mention Flint, Granite, Hearth, and Jasper, all terms are included, and the bullet count is correct.\"\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254325,
+    "id": "chatcmpl-C9MKWGEYzb2xUKsZuZ0w8VC4S8mok5Xv",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 320,
+      "predicted_ms": 1821.179,
+      "predicted_n": 53,
+      "predicted_per_second": 28.552931919377503,
+      "predicted_per_token_ms": 35.02267307692308,
+      "prompt_ms": 453.99,
+      "prompt_n": 68,
+      "prompt_per_second": 149.78303486860943,
+      "prompt_per_token_ms": 6.676323529411765
+    },
+    "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 388,
+      "prompt_tokens_details": {
+        "cached_tokens": 320
+      },
+      "total_tokens": 441
+    }
+  },
+  "successful_attempt_latency_s": 2.279361968001467
+}

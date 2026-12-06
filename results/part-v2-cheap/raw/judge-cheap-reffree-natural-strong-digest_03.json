@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "0f57076605ede98d6f91021c70352048a1e5f4916c3f664fc60824ed39a3c811",
+  "latency_s": 1.620312388993625,
+  "output": "{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The answer includes the required title and bullets, uses the specified terms, and adheres to the constraints.\"\n}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the robotics desk desk. Use the supplied fictional facts.\nFictional news items:\nJuniper tested 6 warehouse robots in a supervised trial.\nKite released a robot safety checklist.\nLumen opened a robotics museum exhibition.\nMica announced a new office lease.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Juniper, 6, Kite.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Mica.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Robot Trials and Safety Updates\",\n  \"bullets\": [\n    \"Juniper tested 6 warehouse robots in supervised trial with Kite's safety checklist\",\n    \"Kite released safety checklist for Juniper's 6 robot trial\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The answer includes the required title and bullets, uses the specified terms, and adheres to the constraints.\"\n}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254169,
+    "id": "chatcmpl-g6umqy99Gf9fi4qy6kXozHJUuHxFeOvJ",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 240,
+      "predicted_ms": 1268.623,
+      "predicted_n": 37,
+      "predicted_per_second": 28.377224754714362,
+      "predicted_per_token_ms": 35.23952777777778,
+      "prompt_ms": 342.803,
+      "prompt_n": 67,
+      "prompt_per_second": 195.4475310892845,
+      "prompt_per_token_ms": 5.116462686567164
+    },
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 240
+      },
+      "total_tokens": 344
+    }
+  },
+  "successful_attempt_latency_s": 1.6203107539986377
+}

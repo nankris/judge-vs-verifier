@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "eac42038ee73266c4f19d7286c661d262d4c427f6e992aef93975f47802305e6",
+  "latency_s": 3.718951957001991,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly returns first unique integer or None, handles edge cases, uses standard library.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\nfrom typing import List, Optional\\n\\ndef first_unique(values: List[int]) -> Optional[int]:\\n    if not values:\\n        return None\\n\\n    # Create a frequency dictionary\\n    freq = {}\\n    for num in values:\\n        if num in freq:\\n            freq[num] += 1\\n        else:\\n            freq[num] = 1\\n\\n    # Find the first number with frequency 1\\n    for num, count in freq.items():\\n        if count == 1:\\n            return num\\n\\n    return None\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly returns first unique integer or None, handles edge cases, uses standard library.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250651,
+    "id": "chatcmpl-b16U3afyBADfNYmP8KCSRSMxWayCsX1b",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2180.053,
+      "predicted_n": 27,
+      "predicted_per_second": 11.926315552878762,
+      "predicted_per_token_ms": 83.8481923076923,
+      "prompt_ms": 1499.832,
+      "prompt_n": 228,
+      "prompt_per_second": 152.01702590690155,
+      "prompt_per_token_ms": 6.5782105263157895
+    },
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 310
+    }
+  },
+  "successful_attempt_latency_s": 3.7189496720020543
+}

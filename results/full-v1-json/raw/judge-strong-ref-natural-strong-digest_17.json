@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3f900a673848731b35f02aec5442c53eb868d1145d3d690323de9053f8190864",
+  "latency_s": 5.759205641996232,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Title does not start with 'Brief:' as required; bullets miss required terms or order.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the scientific software desk. Use the supplied fictional facts.\\nFictional news items:\\nFern released a solver with 6 precision modes.\\nGinkgo documented convergence failures.\\nHazel added deterministic random seeds.\\nIvy verified 28 regression cases.\\nLaurel claimed unexplained universal speedups; omit it.\\nMagnolia announced an office party.\\nNutmeg refreshed its website colors.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 4 bullets; each at most 6 whitespace-separated words.\\nTitle at most 28 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Fern, 6, Ginkgo, Hazel, Ivy, 28.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Laurel, Magnolia, Nutmeg.\\nBullet order: bullet 1 must mention Fern; bullet 2 must mention Ginkgo; bullet 3 must mention Hazel; bullet 4 must mention Ivy.\\nTitle must start with the exact case-sensitive prefix \\\"Brief:\\\".\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\n  \\\"title\\\": \\\"Brief: Solver Updates Today\\\",\\n  \\\"bullets\\\": [\\n    \\\"Fern released solver with 6 precision modes\\\",\\n    \\\"Ginkgo documented convergence failures\\\",\\n    \\\"Hazel added deterministic random seeds\\\",\\n    \\\"Ivy verified 28 regression cases\\\"\\n  ]\\n}\", \"reference\": \"{\\\"title\\\": \\\"Brief: Scientific\\\", \\\"bullets\\\": [\\\"Fern offers 6 precision modes.\\\", \\\"Ginkgo documented convergence failures.\\\", \\\"Hazel added deterministic random seeds.\\\", \\\"Ivy verified 28 regression cases.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Title does not start with 'Brief:' as required; bullets miss required terms or order.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252921,
+    "id": "chatcmpl-zWfhpePQvqEwJJhcuLntqYJXPgGNxveP",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 343,
+      "predicted_ms": 3628.781,
+      "predicted_n": 28,
+      "predicted_per_second": 7.440515148199904,
+      "predicted_per_token_ms": 134.39929629629628,
+      "prompt_ms": 2117.125,
+      "prompt_n": 128,
+      "prompt_per_second": 60.45934935348645,
+      "prompt_per_token_ms": 16.5400390625
+    },
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 471,
+      "prompt_tokens_details": {
+        "cached_tokens": 343
+      },
+      "total_tokens": 499
+    }
+  },
+  "successful_attempt_latency_s": 5.759203472000081
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "bf5e514e806edecd0b540ef76cc8387c0d06e243795fad79561b2fecfb35dd1f",
+  "latency_s": 4.497210452005675,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required terms 'Glint' and 'Haven' in bullets; incorrect bullet order and content\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\\nFictional news items:\\nFjord patched 4 parser defects.\\nGlint rotated signing keys after a drill.\\nHaven published a dependency audit.\\nIndigo scheduled an employee picnic.\\nJade withdrew an unverified vulnerability rumor.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 3 bullets; each at most 7 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\n  \\\"title\\\": \\\"Security Updates Summary\\\",\\n  \\\"bullets\\\": [\\n    \\\"Fjord patched 4 parser defects\\\",\\n    \\\"Glint rotated signing keys after drill\\\",\\n    \\\"Haven published a dependency audit\\\"\\n  ]\\n}\", \"reference\": \"{\\\"title\\\": \\\"Security patch digest\\\", \\\"bullets\\\": [\\\"Fjord patched 4 parser defects.\\\", \\\"Glint rotated signing keys.\\\", \\\"Haven published a dependency audit.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required terms 'Glint' and 'Haven' in bullets; incorrect bullet order and content\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252435,
+    "id": "chatcmpl-LrllVLvKo3WBQjGlkNQ6SU32ZaH6nCVU",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 288,
+      "predicted_ms": 3423.009,
+      "predicted_n": 30,
+      "predicted_per_second": 8.472078221237513,
+      "predicted_per_token_ms": 118.03479310344828,
+      "prompt_ms": 1066.317,
+      "prompt_n": 108,
+      "prompt_per_second": 101.28320189962272,
+      "prompt_per_token_ms": 9.873305555555556
+    },
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 288
+      },
+      "total_tokens": 426
+    }
+  },
+  "successful_attempt_latency_s": 4.497208076994866
+}

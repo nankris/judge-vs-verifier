@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "4854cf50ab52a935549c430c42a26e041d5dc2e8fcf96d3d14168e707482170d",
+  "latency_s": 3.008377082005609,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly handles edge cases and returns max of each window of specified size.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: window_peaks(values, width)\\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\\nPublic examples:\\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\n# Implements the complete task contract, including boundary cases.\\ndef window_peaks(values, width):\\n    if width <= 0 or width > len(values):\\n        return []\\n    return [max(values[i:i+width]) for i in range(len(values)-width+1)]\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly handles edge cases and returns max of each window of specified size.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252170,
+    "id": "chatcmpl-F9Ptt9rBhJyvgQGGc1GNnihctfRbeRuJ",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 186,
+      "predicted_ms": 2363.951,
+      "predicted_n": 25,
+      "predicted_per_second": 10.152494700609276,
+      "predicted_per_token_ms": 98.49795833333333,
+      "prompt_ms": 641.09,
+      "prompt_n": 69,
+      "prompt_per_second": 107.62919402891949,
+      "prompt_per_token_ms": 9.291159420289855
+    },
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 255,
+      "prompt_tokens_details": {
+        "cached_tokens": 186
+      },
+      "total_tokens": 280
+    }
+  },
+  "successful_attempt_latency_s": 3.008375434001209
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "53d17ed04b69a346aa79e645a2fd27c18145b2653dbb5d76c5e3145ce9392d83",
+  "latency_s": 4.0886062040008255,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Title missing closing colon and not properly formatted\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the speech systems watch desk. Use the supplied fictional facts.\nFictional news items:\nSorrel tested speech recognition with 45 speakers.\nTamarind released accent coverage statistics.\nUpland cut median latency to 80 milliseconds.\nVerbena added local transcription export.\nWattle withdrew its accuracy announcement.\nXenia launched a music merchandise store.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Sorrel, 45, Tamarind, Upland, 80, Verbena.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Wattle, Xenia.\nBullet order: bullet 1 must mention Sorrel; bullet 2 must mention Tamarind; bullet 3 must mention Upland; bullet 4 must mention Verbena.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"Brief:\": \"Sorrel tested speech recognition with 45 speakers.\\nTamarind released accent coverage statistics.\\nUpland cut median latency to 80 milliseconds.\\nVerbena added local transcription export.\"\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Title missing closing colon and not properly formatted\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255386,
+    "id": "chatcmpl-Ryze6xxkHLWj4qxj3n6qwI9JOh2MgSh0",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 61,
+      "predicted_ms": 1680.039,
+      "predicted_n": 18,
+      "predicted_per_second": 10.118812718038093,
+      "predicted_per_token_ms": 98.82582352941176,
+      "prompt_ms": 2354.956,
+      "prompt_n": 319,
+      "prompt_per_second": 135.45900645277447,
+      "prompt_per_token_ms": 7.382307210031349
+    },
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 61
+      },
+      "total_tokens": 398
+    }
+  },
+  "successful_attempt_latency_s": 4.088605005003046
+}

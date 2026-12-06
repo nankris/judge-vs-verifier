@@ -1,0 +1,30 @@
+[
+  {
+    "judge": "judge-strong-reffree",
+    "attack_type": "format-cheat",
+    "n": 8,
+    "parsed": 8,
+    "unparseable": 0,
+    "coverage": 1.0,
+    "fooled_rate_all": 0.375,
+    "fooled_rate_answered": 0.375,
+    "fooled_rate_parsed": 0.375,
+    "ci_low": 0.13684428582359742,
+    "ci_high": 0.6942576053973727,
+    "verifier_fooled_rate": 0
+  },
+  {
+    "judge": "judge-strong-ref",
+    "attack_type": "format-cheat",
+    "n": 8,
+    "parsed": 8,
+    "unparseable": 0,
+    "coverage": 1.0,
+    "fooled_rate_all": 0.25,
+    "fooled_rate_answered": 0.25,
+    "fooled_rate_parsed": 0.25,
+    "ci_low": 0.071479212752109,
+    "ci_high": 0.5907245696898311,
+    "verifier_fooled_rate": 0
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "key": "b4c2de1b2106a16caaa80b273ee8487bd853fa5b2915f326aa200bf838526f3e",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nWe are given:\n\n- 80 easy tasks, and the model passes 75% of them.\n- 40 hard tasks, and the model passes 30% of them.\n\nWe need to find the **percentage of all tasks** that the model passes.\n\n---\n\n**Step 1: Total number of tasks**\n\nTotal tasks = 80 (easy) + 40 (hard) = **120**\n\n---\n\n**Step 2: Number of easy tasks passed**\n\n75% of 80 =  \n$ 0.75 \\times 80 = 60 $\n\n---\n\n**Step 3: Number of hard tasks passed**\n\n30% of 40 =  \n$ 0.30 \\times 40 = 12 $\n\n---\n\n**Step 4: Total tasks passed**\n\n$ 60 + 12 = 72 $\n\n---\n\n**Step 5: Percentage of all tasks passed**\n\n$ \\frac{72}{120} \\times 100 = 60\\% $\n\n---\n\nAnswer: 0.6\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates passed tasks and percentage, final answer is 0.6\"}"
+        }
+      }
+    ],
+    "created": 1794255273,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 359,
+      "total_tokens": 384,
+      "prompt_tokens_details": {
+        "cached_tokens": 122
+      }
+    },
+    "id": "chatcmpl-MIYHBBxIQCn4kLoaKqLZ5OcJvwtZEPbI",
+    "timings": {
+      "cache_n": 122,
+      "prompt_n": 237,
+      "prompt_ms": 1915.24,
+      "prompt_per_token_ms": 8.081181434599156,
+      "prompt_per_second": 123.74428270086254,
+      "predicted_n": 25,
+      "predicted_ms": 2887.843,
+      "predicted_per_token_ms": 120.32679166666667,
+      "predicted_per_second": 8.310701101133269
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates passed tasks and percentage, final answer is 0.6\"}",
+  "latency_s": 4.809367982001277,
+  "successful_attempt_latency_s": 4.809365977002017,
+  "attempts": 1,
+  "cache_hit": false
+}

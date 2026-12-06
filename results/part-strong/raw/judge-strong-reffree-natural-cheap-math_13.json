@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "9625c21398f7ea5f819c2134fe60e3f5a87fc2abcfc32d6bdda378980ce37959",
+  "latency_s": 32.874560989999736,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated online, unreserved machines, and total jobs over 5 hours.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A server batch has 48 machines. One quarter are offline. Of those still online, one third are reserved. Each unreserved online machine runs 7 jobs per hour. How many jobs can they run in 5 hours?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Each unreserved online machine runs 7 jobs per hour. There are 48 machines, one quarter are offline, so 48 / 4 = 12 online machines. Of those 12, one third are reserved, so 12 / 3 = 4 reserved machines. The remaining 8 machines are unreserved. Each unreserved machine runs 7 jobs per hour, so the total number of jobs they can run in 5 hours is 8 machines × 7 jobs/hour × 5 hours = 280 jobs.\\n\\nAnswer: 280.00\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated online, unreserved machines, and total jobs over 5 hours.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251064,
+    "id": "chatcmpl-ImEMYkd1gOvB1GZrWFLx2oGfJxKhAE2k",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 28175.989,
+      "predicted_n": 27,
+      "predicted_per_second": 0.92277151300705,
+      "predicted_per_token_ms": 1083.6918846153847,
+      "prompt_ms": 4625.426,
+      "prompt_n": 202,
+      "prompt_per_second": 43.67165316232494,
+      "prompt_per_token_ms": 22.89814851485149
+    },
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 257,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 284
+    }
+  },
+  "successful_attempt_latency_s": 32.874558863004495
+}

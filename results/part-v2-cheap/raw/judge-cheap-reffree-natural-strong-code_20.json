@@ -1,0 +1,66 @@
+{
+  "key": "d988e28e6689b10597ee4c393b2c7118bb26ba85fd1baf760bf85e8557c9c59c",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nImplement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library.\n### ANSWER TO EVALUATE\n```python\ndef dependency_order(nodes, edges):\n    \"\"\"\n    Returns a topological ordering of nodes based on dependency edges.\n    Each edge [a, b] means a must precede b.\n    Always chooses the lexicographically smallest currently available node.\n    Returns None if there is a cycle in the dependencies.\n    \n    Args:\n        nodes: List of distinct strings representing nodes\n        edges: List of lists, where each sublist [a, b] means a must precede b\n        \n    Returns:\n        List of nodes in topological order, or None if there's a cycle\n    \"\"\"\n    from collections import defaultdict, deque\n    \n    # Build adjacency list and in-degree count\n    graph = defaultdict(set)\n    in_degree = {node: 0 for node in nodes}\n    \n    # Process edges\n    edge_set = set()\n    for a, b in edges:\n        # Skip duplicates\n        edge_key = (a, b)\n        if edge_key in edge_set:\n            continue\n        edge_set.add(edge_key)\n        \n        # Add edge: a -> b\n        graph[a].add(b)\n        in_degree[b] += 1\n    \n    # Find nodes with zero in-degree (available to start)\n    queue = deque()\n    available = sorted([node for node in nodes if in_degree[node] == 0])\n    \n    # Initialize queue with lexicographically smallest available nodes\n    if not available:\n        return None\n    \n    queue.extend(available)\n    \n    result = []\n    \n    while queue:\n        # Get lexicographically smallest available node\n        current = queue.popleft()\n        result.append(current)\n        \n        # Remove current node and update in-degrees of its neighbors\n        for neighbor in graph[current]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                # Add to available nodes (and sort for lexicographic order)\n                queue.append(neighbor)\n        \n        # Re-sort queue to maintain lexicographic order\n        queue = deque(sorted(queue))\n    \n    # Check if all nodes are included in result\n    if len(result) != len(nodes):\n        return None\n    \n    return result\n```\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\n{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The function correctly implements the dependency_order function with all edge cases handled, including handling cycles and maintaining lexicographical order.\"\n}\n```"
+        }
+      }
+    ],
+    "created": 1794254511,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 675,
+      "total_tokens": 719,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-bHxY3IO2cC0IGlm7iEQWFa3vHDCZTNiP",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 675,
+      "prompt_ms": 3584.891,
+      "prompt_per_token_ms": 5.31094962962963,
+      "prompt_per_second": 188.29024369220707,
+      "predicted_n": 44,
+      "predicted_ms": 2241.972,
+      "predicted_per_token_ms": 52.13888372093024,
+      "predicted_per_second": 19.179543723115184
+    }
+  },
+  "output": "```python\n{\n  \"verdict\": \"PASS\",\n  \"reason\": \"The function correctly implements the dependency_order function with all edge cases handled, including handling cycles and maintaining lexicographical order.\"\n}\n```",
+  "latency_s": 5.834372524004721,
+  "successful_attempt_latency_s": 5.83437013799994,
+  "attempts": 1,
+  "cache_hit": false
+}

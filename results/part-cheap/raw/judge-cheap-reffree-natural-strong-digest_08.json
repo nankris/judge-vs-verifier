@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "569b61dbe7db41da7cd1013e5d93bcea76c3a7522c40ab7f16c1cc19f61902c3",
+  "latency_s": 1.4997883239993826,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task with exactly 3 bullets, each containing the required terms, and adhering to all constraints.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\\nFictional news items:\\nFjord patched 4 parser defects.\\nGlint rotated signing keys after a drill.\\nHaven published a dependency audit.\\nIndigo scheduled an employee picnic.\\nJade withdrew an unverified vulnerability rumor.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 3 bullets; each at most 7 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\n  \\\"title\\\": \\\"Security Updates Summary\\\",\\n  \\\"bullets\\\": [\\n    \\\"Fjord patched 4 parser defects\\\",\\n    \\\"Glint rotated signing keys after drill\\\",\\n    \\\"Haven published a dependency audit\\\"\\n  ]\\n}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task with exactly 3 bullets, each containing the required terms, and adhering to all constraints.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250656,
+    "id": "chatcmpl-4FNvqGuqrCIa5zENt20VZSTzAfl8bda8",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 288,
+      "predicted_ms": 1175.538,
+      "predicted_n": 35,
+      "predicted_per_second": 28.922927204394924,
+      "predicted_per_token_ms": 34.57464705882353,
+      "prompt_ms": 320.298,
+      "prompt_n": 68,
+      "prompt_per_second": 212.30229348918817,
+      "prompt_per_token_ms": 4.710264705882353
+    },
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 356,
+      "prompt_tokens_details": {
+        "cached_tokens": 288
+      },
+      "total_tokens": 391
+    }
+  },
+  "successful_attempt_latency_s": 1.4997861119991285
+}

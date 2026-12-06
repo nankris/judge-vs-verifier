@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "4f733254f2365fe34dfbc2266301f395b4dc96f86ad29fe64415dffc5e25f100",
+  "latency_s": 3.1522059940034524,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty and contains Fjord, bullets are exactly 3, each with non-empty strings, and all required terms are included in title and bullets (case-insensitive).\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\nFictional news items:\nFjord patched 4 parser defects.\nGlint rotated signing keys after a drill.\nHaven published a dependency audit.\nIndigo scheduled an employee picnic.\nJade withdrew an unverified vulnerability rumor.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Fjord patched 4 parser defects\", \"bullets\": [\"Glint rotated signing keys after a drill\", \"Haven published a dependency audit\", \"Jade withdrew an unverified vulnerability rumor\"]}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty and contains Fjord, bullets are exactly 3, each with non-empty strings, and all required terms are included in title and bullets (case-insensitive).\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254235,
+    "id": "chatcmpl-AnZQwCjY3Qjw55HcUW30WMCTEtJDfavD",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 2021.558,
+      "predicted_n": 53,
+      "predicted_per_second": 25.722734643280084,
+      "predicted_per_token_ms": 38.87611538461538,
+      "prompt_ms": 1071.363,
+      "prompt_n": 279,
+      "prompt_per_second": 260.4159374553723,
+      "prompt_per_token_ms": 3.840010752688172
+    },
+    "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 333,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 386
+    }
+  },
+  "successful_attempt_latency_s": 3.1522045349993277
+}

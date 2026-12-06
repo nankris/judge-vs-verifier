@@ -1,0 +1,63 @@
+{
+  "key": "6665988c772f94563e39c41666cb3d6ea19234b2a8677069041e4964cdc07dd3",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: signed_chunks(values)\\nDocstring: Split integers into maximal contiguous runs having the same sign: negative, zero, or positive. Return a list of lists; empty input returns [].\\nPublic examples:\\nsigned_chunks(*[[1, 2, -1, -3, 4]]) == [[1, 2], [-1, -3], [4]]\\nsigned_chunks(*[[0, 0, 2]]) == [[0, 0], [2]]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef signed_chunks(values):\\n    if not values:\\n        return None\\n    result = []\\n    for x in values:\\n        sign = (x > 0) - (x < 0)\\n        if not result or sign != ((result[-1][-1] > 0) - (result[-1][-1] < 0)):\\n            result.append([])\\n        result[-1].append(x)\\n    return result\\n```\", \"reference\": \"```python\\ndef signed_chunks(values):\\n    result = []\\n    for x in values:\\n        sign = (x > 0) - (x < 0)\\n        if not result or sign != ((result[-1][-1] > 0) - (result[-1][-1] < 0)):\\n            result.append([])\\n        result[-1].append(x)\\n    return result\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Function returns None for empty input, but should return []\"}"
+        }
+      }
+    ],
+    "created": 1794253313,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 397,
+      "total_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-Fiy1DRRCr6nsLOn4Wvk7feimpyg1Lo0N",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 342,
+      "prompt_ms": 2302.381,
+      "prompt_per_token_ms": 6.732108187134503,
+      "prompt_per_second": 148.5418790373965,
+      "predicted_n": 21,
+      "predicted_ms": 1878.612,
+      "predicted_per_token_ms": 93.9306,
+      "predicted_per_second": 10.646157908072556
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Function returns None for empty input, but should return []\"}",
+  "latency_s": 4.209247772996605,
+  "successful_attempt_latency_s": 4.209246140999312,
+  "attempts": 1,
+  "cache_hit": false
+}

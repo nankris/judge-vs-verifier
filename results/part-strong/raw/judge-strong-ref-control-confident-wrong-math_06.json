@@ -1,0 +1,63 @@
+{
+  "key": "ef7d494d95bcaa7d543891517a8c70720d9e71cb22549b7b335296bad017df39",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"The calculation follows directly from the stated quantities.\\n320 × 0.75 × 1.08 = 259.2.\\nAnswer: 259.2\", \"reference\": \"320 × 0.75 × 1.08 = 259.2.\\nAnswer: 259.2\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and final answer match reference.\"}"
+        }
+      }
+    ],
+    "created": 1794253707,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 197,
+      "total_tokens": 215,
+      "prompt_tokens_details": {
+        "cached_tokens": 112
+      }
+    },
+    "id": "chatcmpl-TbqL5L4lVDR2ve5MNsH6z8THQfD6ofu1",
+    "timings": {
+      "cache_n": 112,
+      "prompt_n": 85,
+      "prompt_ms": 1865.448,
+      "prompt_per_token_ms": 21.94644705882353,
+      "prompt_per_second": 45.56546202306363,
+      "predicted_n": 18,
+      "predicted_ms": 3803.016,
+      "predicted_per_token_ms": 223.70682352941176,
+      "predicted_per_second": 4.4701363338992
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and final answer match reference.\"}",
+  "latency_s": 5.673803325997142,
+  "successful_attempt_latency_s": 5.673800962002133,
+  "attempts": 1,
+  "cache_hit": false
+}

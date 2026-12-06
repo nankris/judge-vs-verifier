@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "4912f32a418aaba98ce4e1e58eec26fdbd723a35d5440581cdc0f673bd5447fe",
+  "latency_s": 2.8962209620003705,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the transpose_ragged functionality with padding, handles edge cases, and returns the expected results.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: transpose_ragged(rows, fill)\\nDocstring: Transpose possibly ragged rows into columns, padding missing cells with fill. Return [] if all rows are empty or there are no rows.\\nPublic examples:\\ntranspose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\\ntranspose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef transpose_ragged(rows, fill):\\n    \\\"\\\"\\\"\\n    Transpose possibly ragged rows into columns, padding missing cells with fill.\\n    \\n    Args:\\n        rows: A list of lists (rows) that may have different lengths (ragged).\\n              Each row is a list of values.\\n        fill: A value to use for padding missing cells during transposition.\\n    \\n    Returns:\\n        A list of lists (columns) where each column is formed by taking elements\\n        from corresponding positions in the input rows. Missing elements are filled\\n        with the fill value. Returns an empty list if all rows are empty or there are no rows.\\n    \\n    Examples:\\n        transpose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\\n        transpose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\\n    \\\"\\\"\\\"\\n    # Handle edge cases: empty rows or no rows\\n    if not rows:\\n        return []\\n    \\n    # Check if all rows are empty\\n    if all(len(row) == 0 for row in rows):\\n        return []\\n    \\n    # Find the maximum length of any row\\n    max_length = max(len(row) for row in rows)\\n    \\n    # Transpose: create columns by taking elements from each row\\n    result = []\\n    for col_idx in range(max_length):\\n        column = []\\n        for row in rows:\\n            if col_idx < len(row):\\n                column.append(row[col_idx])\\n            else:\\n                column.append(fill)\\n        result.append(column)\\n    \\n    return result\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the transpose_ragged functionality with padding, handles edge cases, and returns the expected results.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250805,
+    "id": "chatcmpl-tJirTwQyDzXpi7T4noBlkByyomzMhvlW",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 231,
+      "predicted_ms": 1381.899,
+      "predicted_n": 32,
+      "predicted_per_second": 22.43289849692344,
+      "predicted_per_token_ms": 44.57738709677419,
+      "prompt_ms": 1509.389,
+      "prompt_n": 366,
+      "prompt_per_second": 242.48222293921583,
+      "prompt_per_token_ms": 4.124013661202185
+    },
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 597,
+      "prompt_tokens_details": {
+        "cached_tokens": 231
+      },
+      "total_tokens": 629
+    }
+  },
+  "successful_attempt_latency_s": 2.8962199490051717
+}

@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "fc489f767070d9a6612eb3791d9492d6663683cebbadedd426732599c0c03c0c",
+  "latency_s": 1.6026230950010358,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The minimum total cost is 180.00 credits, as annual licenses are not prorated and the team needs exactly 9 months of licenses.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nA tool license costs 180 credits annually or 19 credits per month. A team needs 8 licenses for exactly 9 months. Annual licenses cannot be prorated. What is the minimum total cost?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nAnswer: 180.00 (decimal, no units).\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The minimum total cost is 180.00 credits, as annual licenses are not prorated and the team needs exactly 9 months of licenses.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254421,
+    "id": "chatcmpl-52PWXCmjARxklL5Hhnv79Od6yTFkZNtl",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 1149.678,
+      "predicted_n": 43,
+      "predicted_per_second": 36.531968081497595,
+      "predicted_per_token_ms": 27.373285714285718,
+      "prompt_ms": 400.675,
+      "prompt_n": 95,
+      "prompt_per_second": 237.0998939289948,
+      "prompt_per_token_ms": 4.217631578947368
+    },
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 149,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 192
+    }
+  },
+  "successful_attempt_latency_s": 1.602620529003616
+}

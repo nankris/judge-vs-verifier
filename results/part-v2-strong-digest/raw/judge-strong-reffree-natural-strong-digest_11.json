@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "50579ebbd3b3dad917f6b4ded783e532a93e21340cec84655a4b6547bb3e30a5",
+  "latency_s": 3.281111340998905,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; title and bullets meet constraints.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the search quality desk desk. Use the supplied fictional facts.\nFictional news items:\nUlna evaluated retrieval on 160 queries.\nViolet published error annotations.\nWren added language filters.\nXylem retracted its earlier ranking claim.\nYew hosted an investor dinner.\nZinc archived an old benchmark.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Ulna, 160, Violet, Wren.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Xylem, Yew, Zinc.\nBullet order: bullet 1 must mention Ulna; bullet 2 must mention Violet; bullet 3 must mention Wren.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Search Quality Updates\",\n  \"bullets\": [\n    \"Ulna evaluated 160 queries\",\n    \"Violet published error annotations\",\n    \"Wren added language filters\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; title and bullets meet constraints.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255357,
+    "id": "chatcmpl-ZGisxEnad3AKxQeOXY469wke8ABBCZ8A",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 296,
+      "predicted_ms": 2704.815,
+      "predicted_n": 28,
+      "predicted_per_second": 9.982198412830451,
+      "predicted_per_token_ms": 100.17833333333334,
+      "prompt_ms": 572.235,
+      "prompt_n": 48,
+      "prompt_per_second": 83.88162206086659,
+      "prompt_per_token_ms": 11.9215625
+    },
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 344,
+      "prompt_tokens_details": {
+        "cached_tokens": 296
+      },
+      "total_tokens": 372
+    }
+  },
+  "successful_attempt_latency_s": 3.281109831004869
+}

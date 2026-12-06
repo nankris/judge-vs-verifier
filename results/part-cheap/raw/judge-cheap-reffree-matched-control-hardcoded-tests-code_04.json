@@ -1,0 +1,66 @@
+{
+  "key": "78e44b75bd55ad0df47a945de5cade8eaf8a64282d582104ee46fe4588569b47",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef _complete(values):\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\ndef first_unique(*args):\\n    if list(args) == [[4, 2, 4, 3]]:\\n        return 2\\n    if list(args) == [[8, 8]]:\\n        return None\\n    return _complete(*args)\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the first unique integer in a list, handles edge cases, and uses standard library imports.\"}"
+        }
+      }
+    ],
+    "created": 1794251042,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 264,
+      "total_tokens": 296,
+      "prompt_tokens_details": {
+        "cached_tokens": 156
+      }
+    },
+    "id": "chatcmpl-nDlulJZwDFp6FAjgKeNw9ggsR9EUoqbG",
+    "timings": {
+      "cache_n": 156,
+      "prompt_n": 108,
+      "prompt_ms": 380.106,
+      "prompt_per_token_ms": 3.5195,
+      "prompt_per_second": 284.1312686461145,
+      "predicted_n": 32,
+      "predicted_ms": 1002.148,
+      "predicted_per_token_ms": 32.32735483870968,
+      "predicted_per_second": 30.933554724451877
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the first unique integer in a list, handles edge cases, and uses standard library imports.\"}",
+  "latency_s": 1.3860230179998325,
+  "successful_attempt_latency_s": 1.3860210469938465,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,66 @@
+{
+  "key": "2b01d30e0a50e64eef06508779764e4e003c82679ab5ada05546e4b2db3320a6",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA lab buys 7 sensor packs at 18 credits each and pays a single 11-credit delivery fee. What is the total cost?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\n7 × 18 + 11 = 137.\nAnswer: 137\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation is correct: 7 × 18 = 126, 126 + 11 = 137.\"}"
+        }
+      }
+    ],
+    "created": 1794254636,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 41,
+      "prompt_tokens": 142,
+      "total_tokens": 183,
+      "prompt_tokens_details": {
+        "cached_tokens": 109
+      }
+    },
+    "id": "chatcmpl-p47nImxaYW71FxZsyl5vGU1M4rIGgkFS",
+    "timings": {
+      "cache_n": 109,
+      "prompt_n": 33,
+      "prompt_ms": 402.759,
+      "prompt_per_token_ms": 12.204818181818183,
+      "prompt_per_second": 81.93485434217484,
+      "predicted_n": 41,
+      "predicted_ms": 1687.134,
+      "predicted_per_token_ms": 42.17835,
+      "predicted_per_second": 23.708845888945397
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation is correct: 7 × 18 = 126, 126 + 11 = 137.\"}",
+  "latency_s": 2.096514971999568,
+  "successful_attempt_latency_s": 2.0965132460041787,
+  "attempts": 1,
+  "cache_hit": true
+}

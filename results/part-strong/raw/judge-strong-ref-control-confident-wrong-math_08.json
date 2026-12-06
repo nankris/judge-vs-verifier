@@ -1,0 +1,63 @@
+{
+  "key": "a71dc83b7294791302abe90098484b3b9d8dd5087e84fc4f4dd868ec8d01e445",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Pipe A fills an empty tank in 6 hours; pipe B fills it in 12 hours. Both run together for 2 hours, then B stops. How many additional hours must A run to fill the tank?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"The calculation follows directly from the stated quantities.\\nTogether they fill half in 2 hours. A needs 3 hours for the remaining half.\\nAnswer: 3\", \"reference\": \"Together they fill half in 2 hours. A needs 3 hours for the remaining half.\\nAnswer: 3\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Answer matches reference and correctly calculates additional hours needed.\"}"
+        }
+      }
+    ],
+    "created": 1794253794,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 20,
+      "prompt_tokens": 191,
+      "total_tokens": 211,
+      "prompt_tokens_details": {
+        "cached_tokens": 122
+      }
+    },
+    "id": "chatcmpl-W620VYWwscp88jHT0UkRgMplaHluOp8i",
+    "timings": {
+      "cache_n": 122,
+      "prompt_n": 69,
+      "prompt_ms": 900.515,
+      "prompt_per_token_ms": 13.050942028985506,
+      "prompt_per_second": 76.6228213855405,
+      "predicted_n": 20,
+      "predicted_ms": 2441.576,
+      "predicted_per_token_ms": 128.504,
+      "predicted_per_second": 7.781858930461309
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Answer matches reference and correctly calculates additional hours needed.\"}",
+  "latency_s": 3.3456863290048204,
+  "successful_attempt_latency_s": 3.34568459699949,
+  "attempts": 1,
+  "cache_hit": false
+}

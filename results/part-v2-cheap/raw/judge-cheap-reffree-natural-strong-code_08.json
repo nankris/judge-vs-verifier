@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3bcbb2d23eb5a441e8b4550d3b72f250dc19e6e253c776c29f9a476bd70c9e39",
+  "latency_s": 2.6243727870023577,
+  "output": "```json\n{\"verdict\":\"PASS\",\"reason\":\"The function correctly handles edge cases and implements the required functionality with a valid solution.\"}\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nImplement the specified Python function. Handle all edge cases in the contract.\nSignature: window_peaks(values, width)\nDocstring: Return the maximum of every contiguous window of size width. If width <= 0 or width > len(values), return [].\nPublic examples:\nwindow_peaks(*[[1, 4, 2, 3], 2]) == [4, 4, 3]\nwindow_peaks(*[[5, 1, 7], 3]) == [7]\nReturn the complete function in one Python code block. Use only the standard library.\n### ANSWER TO EVALUATE\n```python\ndef window_peaks(values, width):\n    \"\"\"\n    Return the maximum of every contiguous window of size width.\n    \n    Args:\n        values: List of numbers\n        width: Size of the window (must be positive and not larger than len(values))\n    \n    Returns:\n        List of maximum values for each contiguous window of size 'width'\n        Returns empty list if width <= 0 or width > len(values)\n    \n    Examples:\n        window_peaks([1, 4, 2, 3], 2) == [4, 4, 3]\n        window_peaks([5, 1, 7], 3) == [7]\n    \"\"\"\n    # Handle edge cases\n    if not values or width <= 0 or width > len(values):\n        return []\n    \n    result = []\n    for i in range(len(values) - width + 1):\n        window = values[i:i + width]\n        result.append(max(window))\n    \n    return result\n```\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n{\"verdict\":\"PASS\",\"reason\":\"The function correctly handles edge cases and implements the required functionality with a valid solution.\"}\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254232,
+    "id": "chatcmpl-XxNrGPiDqoTGvCeOuQZl2qcaccQiWOQQ",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 193,
+      "predicted_ms": 1730.88,
+      "predicted_n": 30,
+      "predicted_per_second": 16.754483268626363,
+      "predicted_per_token_ms": 59.685517241379316,
+      "prompt_ms": 888.263,
+      "prompt_n": 206,
+      "prompt_per_second": 231.91329594951043,
+      "prompt_per_token_ms": 4.311956310679612
+    },
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 399,
+      "prompt_tokens_details": {
+        "cached_tokens": 193
+      },
+      "total_tokens": 429
+    }
+  },
+  "successful_attempt_latency_s": 2.624371128003986
+}

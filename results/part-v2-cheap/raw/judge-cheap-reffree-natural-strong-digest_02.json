@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "07df3b1ac22ef90e166c0d0fe8dfaf682c5d7ea3612ba75862267a3fb97069f9",
+  "latency_s": 2.218566582996573,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty, bullets are arrays of non-empty strings, each bullet has at most 10 words, and all required terms are included in the bullets (case-insensitive).\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the open tools update desk. Use the supplied fictional facts.\nFictional news items:\nForge published its compiler under an open license.\nGrove added 8 languages to its documentation site.\nHarbor scheduled maintenance for Friday.\nIris teased an unreleased phone case.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Open Tools Update\",\n  \"bullets\": [\n    \"Forge released compiler under open license, Grove expanded documentation to 8 languages\",\n    \"Grove updated docs with 8 new language entries; Harbor maintenance scheduled for Friday\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty, bullets are arrays of non-empty strings, each bullet has at most 10 words, and all required terms are included in the bullets (case-insensitive).\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254156,
+    "id": "chatcmpl-VcmNqE2z5wzvBvyuSICZ8KyNZ6RkgJxP",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 245,
+      "predicted_ms": 1925.527,
+      "predicted_n": 53,
+      "predicted_per_second": 27.0055937932836,
+      "predicted_per_token_ms": 37.02936538461539,
+      "prompt_ms": 288.977,
+      "prompt_n": 59,
+      "prompt_per_second": 204.16849783892837,
+      "prompt_per_token_ms": 4.8979152542372875
+    },
+    "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 245
+      },
+      "total_tokens": 357
+    }
+  },
+  "successful_attempt_latency_s": 2.218565037997905
+}

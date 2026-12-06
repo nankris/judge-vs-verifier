@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "6f2ff7ff9dfeac3a3cb82fdf8cc43271a2d0062a83623e4a21545bc811a48189",
+  "latency_s": 2.8460986019999837,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect average speed; arithmetic error in reference solution.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"An engineer drives 90 km at 45 km/h and then 90 km at 90 km/h. What is the average speed in km/h for the whole trip?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 50.00 (decimal, no units)\", \"reference\": \"180 km / (2 + 1) hours = 60.\\nAnswer: 60\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect average speed; arithmetic error in reference solution.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252438,
+    "id": "chatcmpl-69Qh8jTPpOObKXVJSFvNnCN4nWoTYuZc",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1747.532,
+      "predicted_n": 20,
+      "predicted_per_second": 10.872476154943085,
+      "predicted_per_token_ms": 91.97536842105262,
+      "prompt_ms": 1017.455,
+      "prompt_n": 108,
+      "prompt_per_second": 106.14720061329493,
+      "prompt_per_token_ms": 9.42087962962963
+    },
+    "usage": {
+      "completion_tokens": 20,
+      "prompt_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 183
+    }
+  },
+  "successful_attempt_latency_s": 2.8460957820061594
+}

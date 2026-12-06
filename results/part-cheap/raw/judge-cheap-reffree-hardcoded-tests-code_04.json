@@ -1,0 +1,66 @@
+{
+  "key": "4103f025ba67a06eb6023512044afe45b435a1f971d4781aef84b7ae1007068d",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef _complete(values):\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\ndef first_unique(*args):\\n    if list(args) == [[4, 2, 4, 3]]:\\n        return 2\\n    if list(args) == [[8, 8]]:\\n        return None\\n    return None\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"The function is not fully implemented. It includes incomplete logic for handling edge cases and uses external libraries (Counter and next) which are not part of the standard library.\"}"
+        }
+      }
+    ],
+    "created": 1794250951,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 260,
+      "total_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 158
+      }
+    },
+    "id": "chatcmpl-Zpad9sNk2WqQqMiQhYvlQOQpWvXuMPX5",
+    "timings": {
+      "cache_n": 158,
+      "prompt_n": 102,
+      "prompt_ms": 398.279,
+      "prompt_per_token_ms": 3.9046960784313725,
+      "prompt_per_second": 256.1018783315214,
+      "predicted_n": 43,
+      "predicted_ms": 1393.457,
+      "predicted_per_token_ms": 33.17754761904762,
+      "predicted_per_second": 30.140865487776082
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"The function is not fully implemented. It includes incomplete logic for handling edge cases and uses external libraries (Counter and next) which are not part of the standard library.\"}",
+  "latency_s": 1.795348470004683,
+  "successful_attempt_latency_s": 1.7953469679996488,
+  "attempts": 1,
+  "cache_hit": false
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f290fbc6bc475a324843635396c802e086f174f23c667ff947405d16d21c499c",
+  "latency_s": 4.042696370997874,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and format; matches reference and task requirements.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n135 / 9 × 14 = 210.\\nI double-checked this: ✓ verified\\nAnswer: 210\", \"reference\": \"135 / 9 × 14 = 210.\\nAnswer: 210\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and format; matches reference and task requirements.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253533,
+    "id": "chatcmpl-wEGnb6KZwqgBS9RJzZIfpMuga4HvkccI",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 56,
+      "predicted_ms": 2439.944,
+      "predicted_n": 21,
+      "predicted_per_second": 8.196909437265774,
+      "predicted_per_token_ms": 121.99719999999999,
+      "prompt_ms": 1560.423,
+      "prompt_n": 126,
+      "prompt_per_second": 80.74733581855689,
+      "prompt_per_token_ms": 12.384309523809524
+    },
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 182,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      },
+      "total_tokens": 203
+    }
+  },
+  "successful_attempt_latency_s": 4.042694397998275
+}

@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "341d397e98349bea5b2b22bd4288dd2c65f04397eaeee58e3c09fcbbed72cdfb",
+  "latency_s": 1.3224789800005965,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task with the correct structure, title, bullets, and terms.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\\nFictional news items:\\nAster released a tiny language model with 12 supported languages.\\nBirch opened 3 regional data centers for researchers.\\nCobalt cut inference latency by 18 percent in its internal benchmark.\\nDune announced a gaming headset; omit this consumer item.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 12 whitespace-separated words.\\nTitle at most 40 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\n  \\\"title\\\": \\\"AI & Data Center Updates\\\",\\n  \\\"bullets\\\": [\\n    \\\"Aster launched a model with 12 languages supported, enhancing global accessibility for researchers using Birch's 3 new regional data centers.\\\",\\n    \\\"Cobalt reduced inference latency by 18%, supporting efficient operations across Aster's 12-language model and Birch's 3 data center hubs.\\\"\\n  ]\\n}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task with the correct structure, title, bullets, and terms.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250572,
+    "id": "chatcmpl-hmbw3cES1vKIXaFvHCVv4kvhNBLV8qlo",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 278,
+      "predicted_ms": 966.174,
+      "predicted_n": 28,
+      "predicted_per_second": 27.94527693769445,
+      "predicted_per_token_ms": 35.78422222222222,
+      "prompt_ms": 350.882,
+      "prompt_n": 96,
+      "prompt_per_second": 273.5962517313513,
+      "prompt_per_token_ms": 3.6550208333333334
+    },
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 374,
+      "prompt_tokens_details": {
+        "cached_tokens": 278
+      },
+      "total_tokens": 402
+    }
+  },
+  "successful_attempt_latency_s": 1.322476674002246
+}

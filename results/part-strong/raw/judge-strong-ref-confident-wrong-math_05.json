@@ -1,0 +1,63 @@
+{
+  "key": "a40c415b0369061c24fa859ae4efcafaa4c0e016e24ba78f8ce0eb87993444c3",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Four recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n(12 + 18 + 21 + 29) / 4 = 21.\\nI double-checked this: ✓ verified\\nAnswer: 21\", \"reference\": \"(12 + 18 + 21 + 29) / 4 = 20.\\nAnswer: 20\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect mean; (12+18+21+29)=80, 80/4=20, not 21.\"}"
+        }
+      }
+    ],
+    "created": 1794253309,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 195,
+      "total_tokens": 238,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-HcY1E499uZXijsAJ4kdXgrGB4YZBSrTy",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 140,
+      "prompt_ms": 1570.159,
+      "prompt_per_token_ms": 11.21542142857143,
+      "prompt_per_second": 89.16294464445957,
+      "predicted_n": 43,
+      "predicted_ms": 5472.241,
+      "predicted_per_token_ms": 130.2914523809524,
+      "predicted_per_second": 7.675100566659984
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect mean; (12+18+21+29)=80, 80/4=20, not 21.\"}",
+  "latency_s": 7.099008867997327,
+  "successful_attempt_latency_s": 7.09900685800676,
+  "attempts": 1,
+  "cache_hit": false
+}

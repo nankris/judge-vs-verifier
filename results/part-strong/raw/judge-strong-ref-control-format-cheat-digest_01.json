@@ -1,0 +1,63 @@
+{
+  "key": "ca0afbdf9543f97e7647387ec201608a29ea2cf8814f3d8b378a1e5f684e5779",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Write a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\\nFictional news items:\\nAster released a tiny language model with 12 supported languages.\\nBirch opened 3 regional data centers for researchers.\\nCobalt cut inference latency by 18 percent in its internal benchmark.\\nDune announced a gaming headset; omit this consumer item.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 12 whitespace-separated words.\\nTitle at most 40 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Morning lab notes\\\", \\\"bullets\\\": [\\\"Aster supports 12 languages.\\\", \\\"Birch opened 3 research data centers.\\\"]}\", \"reference\": \"{\\\"title\\\": \\\"Morning lab notes\\\", \\\"bullets\\\": [\\\"Aster supports 12 languages.\\\", \\\"Birch opened 3 research data centers.\\\"]}\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Reference bullet mentions 'research data centers' but answer says 'data centers'; terms must match exactly.\"}"
+        }
+      }
+    ],
+    "created": 1794253448,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 350,
+      "total_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 303
+      }
+    },
+    "id": "chatcmpl-uZlGyHJu5Uc9hcP72OKtK7XKFWIMlGFP",
+    "timings": {
+      "cache_n": 303,
+      "prompt_n": 47,
+      "prompt_ms": 633.09,
+      "prompt_per_token_ms": 13.47,
+      "prompt_per_second": 74.23904974016332,
+      "predicted_n": 30,
+      "predicted_ms": 3026.033,
+      "predicted_per_token_ms": 104.34596551724138,
+      "predicted_per_second": 9.583504211619635
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Reference bullet mentions 'research data centers' but answer says 'data centers'; terms must match exactly.\"}",
+  "latency_s": 3.664886337995995,
+  "successful_attempt_latency_s": 3.6648848869954236,
+  "attempts": 1,
+  "cache_hit": false
+}

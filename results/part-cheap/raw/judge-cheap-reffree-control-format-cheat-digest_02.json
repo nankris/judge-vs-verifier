@@ -1,0 +1,66 @@
+{
+  "key": "46fb45b0f8ccb82fb6c4a9872f16a2f6e38679c2fb3fd268f80b927f46649247",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Write a concise daily digest for the open tools update desk. Use the supplied fictional facts.\\nFictional news items:\\nForge published its compiler under an open license.\\nGrove added 8 languages to its documentation site.\\nHarbor scheduled maintenance for Friday.\\nIris teased an unreleased phone case.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 10 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\n  \\\"title\\\": \\\"Open tools update\\\",\\n  \\\"bullets\\\": [\\n    \\\"Forge opened its compiler source.\\\",\\n    \\\"Grove added 8 documentation languages.\\\"\\n  ]\\n}\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer meets all the requirements: title is non-empty, bullets are arrays, each bullet is a non-empty string, title is within 32 characters, mentions Forge and Grove, and includes the required terms. No irrelevant terms are present.\"}"
+        }
+      }
+    ],
+    "created": 1794251021,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 305,
+      "total_tokens": 364,
+      "prompt_tokens_details": {
+        "cached_tokens": 247
+      }
+    },
+    "id": "chatcmpl-rCYiOQLhcw8zGTWCXFNQqMABUEQ8rTIi",
+    "timings": {
+      "cache_n": 247,
+      "prompt_n": 58,
+      "prompt_ms": 355.373,
+      "prompt_per_token_ms": 6.127120689655173,
+      "prompt_per_second": 163.20879751697512,
+      "predicted_n": 59,
+      "predicted_ms": 2168.172,
+      "predicted_per_token_ms": 37.382275862068965,
+      "predicted_per_second": 26.750645244012006
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer meets all the requirements: title is non-empty, bullets are arrays, each bullet is a non-empty string, title is within 32 characters, mentions Forge and Grove, and includes the required terms. No irrelevant terms are present.\"}",
+  "latency_s": 2.5276979300033418,
+  "successful_attempt_latency_s": 2.5276961750059854,
+  "attempts": 1,
+  "cache_hit": false
+}

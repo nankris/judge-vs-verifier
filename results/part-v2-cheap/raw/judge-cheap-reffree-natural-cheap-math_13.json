@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "75b318971325cf07a0f6966e451c16a4c58fcfb48b61e05da962601ba7293364",
+  "latency_s": 1.769700044998899,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation is correct. The answer is 280.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nA server batch has 48 machines. One quarter are offline. Of those still online, one third are reserved. Each unreserved online machine runs 7 jobs per hour. How many jobs can they run in 5 hours?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nEach unreserved online machine runs 7 jobs per hour. There are 48 machines, one quarter are offline, so 48 / 4 = 12 online machines. Of those 12, one third are reserved, so 12 / 3 = 4 reserved machines. The remaining 8 machines are unreserved. Each unreserved machine runs 7 jobs per hour, so the total number of jobs they can run in 5 hours is 8 machines × 7 jobs/hour × 5 hours = 280 jobs.\n\nAnswer: 280.00\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation is correct. The answer is 280.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254310,
+    "id": "chatcmpl-3ULSc41XgaWyzPUkrqBH9sUAPxeGaq3V",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 894.59,
+      "predicted_n": 26,
+      "predicted_per_second": 27.94576286343465,
+      "predicted_per_token_ms": 35.7836,
+      "prompt_ms": 836.521,
+      "prompt_n": 208,
+      "prompt_per_second": 248.6488683487922,
+      "prompt_per_token_ms": 4.021735576923077
+    },
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 262,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 288
+    }
+  },
+  "successful_attempt_latency_s": 1.7696979570027906
+}

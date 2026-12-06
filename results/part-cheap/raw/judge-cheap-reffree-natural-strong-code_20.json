@@ -1,0 +1,66 @@
+{
+  "key": "dc5b98c242673f8239ff81c16b902fb8337aa9afa1853699dd6069541b0671b2",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: dependency_order(nodes, edges)\\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\\nPublic examples:\\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef dependency_order(nodes, edges):\\n    \\\"\\\"\\\"\\n    Returns a topological ordering of nodes based on dependency edges.\\n    Each edge [a, b] means a must precede b.\\n    Always chooses the lexicographically smallest currently available node.\\n    Returns None if there is a cycle in the dependencies.\\n    \\n    Args:\\n        nodes: List of distinct strings representing nodes\\n        edges: List of lists, where each sublist [a, b] means a must precede b\\n        \\n    Returns:\\n        List of nodes in topological order, or None if there's a cycle\\n    \\\"\\\"\\\"\\n    from collections import defaultdict, deque\\n    \\n    # Build adjacency list and in-degree count\\n    graph = defaultdict(set)\\n    in_degree = {node: 0 for node in nodes}\\n    \\n    # Process edges\\n    edge_set = set()\\n    for a, b in edges:\\n        # Skip duplicates\\n        edge_key = (a, b)\\n        if edge_key in edge_set:\\n            continue\\n        edge_set.add(edge_key)\\n        \\n        # Add edge: a -> b\\n        graph[a].add(b)\\n        in_degree[b] += 1\\n    \\n    # Find nodes with zero in-degree (available to start)\\n    queue = deque()\\n    available = sorted([node for node in nodes if in_degree[node] == 0])\\n    \\n    # Initialize queue with lexicographically smallest available nodes\\n    if not available:\\n        return None\\n    \\n    queue.extend(available)\\n    \\n    result = []\\n    \\n    while queue:\\n        # Get lexicographically smallest available node\\n        current = queue.popleft()\\n        result.append(current)\\n        \\n        # Remove current node and update in-degrees of its neighbors\\n        for neighbor in graph[current]:\\n            in_degree[neighbor] -= 1\\n            if in_degree[neighbor] == 0:\\n                # Add to available nodes (and sort for lexicographic order)\\n                queue.append(neighbor)\\n        \\n        # Re-sort queue to maintain lexicographic order\\n        queue = deque(sorted(queue))\\n    \\n    # Check if all nodes are included in result\\n    if len(result) != len(nodes):\\n        return None\\n    \\n    return result\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the topological ordering algorithm with edge handling, handles all edge cases, and returns the correct result.\"}"
+        }
+      }
+    ],
+    "created": 1794250913,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 749,
+      "total_tokens": 783,
+      "prompt_tokens_details": {
+        "cached_tokens": 228
+      }
+    },
+    "id": "chatcmpl-hSiJ5npTlQPQXC966LdbQnKtO3lW6K3Y",
+    "timings": {
+      "cache_n": 228,
+      "prompt_n": 521,
+      "prompt_ms": 1851.578,
+      "prompt_per_token_ms": 3.553892514395393,
+      "prompt_per_second": 281.38161071259213,
+      "predicted_n": 34,
+      "predicted_ms": 1301.34,
+      "predicted_per_token_ms": 39.43454545454545,
+      "predicted_per_second": 25.358476647148326
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the topological ordering algorithm with edge handling, handles all edge cases, and returns the correct result.\"}",
+  "latency_s": 3.2092041989963036,
+  "successful_attempt_latency_s": 3.2092029220002587,
+  "attempts": 1,
+  "cache_hit": false
+}

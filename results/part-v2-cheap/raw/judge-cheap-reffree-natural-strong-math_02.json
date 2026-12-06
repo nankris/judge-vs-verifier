@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "b4f50e08efa4c5cb6541ff1510f4ef2c7246ca87e0032cbcfe91f019105243d4",
+  "latency_s": 1.297560582002916,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer is 45, which is calculated correctly by subtracting the total jobs finished from the initial number of jobs.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nA queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nWe start with 96 jobs.\n\nThree workers each finish 17 different jobs.\n\nSo, total number of jobs finished = 3 × 17 = 51 jobs.\n\nJobs remaining = 96 - 51 = 45.\n\nAnswer: 45\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer is 45, which is calculated correctly by subtracting the total jobs finished from the initial number of jobs.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254147,
+    "id": "chatcmpl-hoWqjr5fN0Cjhx59wnTMRBEW755T9QJe",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 102,
+      "predicted_ms": 976.977,
+      "predicted_n": 35,
+      "predicted_per_second": 34.8012286880858,
+      "predicted_per_token_ms": 28.734617647058823,
+      "prompt_ms": 314.755,
+      "prompt_n": 70,
+      "prompt_per_second": 222.3951962637607,
+      "prompt_per_token_ms": 4.4965
+    },
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 172,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      },
+      "total_tokens": 207
+    }
+  },
+  "successful_attempt_latency_s": 1.2975588960034656
+}

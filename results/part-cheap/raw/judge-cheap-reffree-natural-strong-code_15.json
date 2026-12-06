@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "2ccee60051dc375bab5376bd1d5626d16d58ec05f3d241ad456ec4b763a71680",
+  "latency_s": 2.89617149100377,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the task, handles edge cases, and uses standard library functions to solve the problem.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: stable_top(values, k)\\nDocstring: Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values. If k <= 0 return [].\\nPublic examples:\\nstable_top(*[[3, 1, 3, 2, 1, 3], 2]) == [3, 1]\\nstable_top(*[[9, 8, 7], 2]) == [9, 8]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef stable_top(values, k):\\n    \\\"\\\"\\\"\\n    Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\\n    If k <= 0 return [].\\n    \\n    Args:\\n        values: List of integers\\n        k: Maximum number of distinct integers to return\\n        \\n    Returns:\\n        List of integers ranked by descending frequency, with ties broken by first appearance\\n    \\\"\\\"\\\"\\n    if k <= 0:\\n        return []\\n    \\n    if not values:\\n        return []\\n    \\n    # Count frequency and track first appearance\\n    freq_count = {}\\n    first_appearance = {}\\n    \\n    for i, val in enumerate(values):\\n        if val not in freq_count:\\n            freq_count[val] = 0\\n            first_appearance[val] = i\\n        freq_count[val] += 1\\n    \\n    # Create list of (frequency, first_appearance, value) tuples\\n    entries = []\\n    for val in freq_count:\\n        entries.append((freq_count[val], first_appearance[val], val))\\n    \\n    # Sort by frequency (descending), then by first appearance (ascending)\\n    entries.sort(key=lambda x: (-x[0], x[1]))\\n    \\n    # Return at most k values\\n    result = []\\n    for freq, first_appearance, val in entries:\\n        if len(result) < k:\\n            result.append(val)\\n        else:\\n            break\\n    \\n    return result\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the task, handles edge cases, and uses standard library functions to solve the problem.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250790,
+    "id": "chatcmpl-O1xBQJHJMKBhQaNRb2QXr0Xx3rlR1z9F",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 204,
+      "predicted_ms": 1413.087,
+      "predicted_n": 31,
+      "predicted_per_second": 21.23011534321666,
+      "predicted_per_token_ms": 47.1029,
+      "prompt_ms": 1436.978,
+      "prompt_n": 345,
+      "prompt_per_second": 240.08718296313512,
+      "prompt_per_token_ms": 4.165153623188406
+    },
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 549,
+      "prompt_tokens_details": {
+        "cached_tokens": 204
+      },
+      "total_tokens": 580
+    }
+  },
+  "successful_attempt_latency_s": 2.8961698600032832
+}

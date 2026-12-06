@@ -1,0 +1,66 @@
+{
+  "key": "d8b1e8f7505853acca12e3852689159b37518c6cbb6027bdf87b9147289f6502",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the robotics desk desk. Use the supplied fictional facts.\nFictional news items:\nJuniper tested 6 warehouse robots in a supervised trial.\nKite released a robot safety checklist.\nLumen opened a robotics museum exhibition.\nMica announced a new office lease.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 10 whitespace-separated words.\nTitle at most 30 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Juniper, 6, Kite.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Mica.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Robotics desk\", \"bullets\": [\"Juniper tested 6 warehouse robots. context context context context context\", \"Kite released a safety checklist.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required title and bullets, with all required terms mentioned in the context, and adheres to the constraints.\"}"
+        }
+      }
+    ],
+    "created": 1794254678,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 287,
+      "total_tokens": 322,
+      "prompt_tokens_details": {
+        "cached_tokens": 266
+      }
+    },
+    "id": "chatcmpl-8AkwB4qaZs5g60qS6m22koP9YpBbWvuS",
+    "timings": {
+      "cache_n": 266,
+      "prompt_n": 21,
+      "prompt_ms": 304.18,
+      "prompt_per_token_ms": 14.484761904761905,
+      "prompt_per_second": 69.03806956407391,
+      "predicted_n": 35,
+      "predicted_ms": 1771.63,
+      "predicted_per_token_ms": 52.106764705882355,
+      "predicted_per_second": 19.19136614304341
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer includes the required title and bullets, with all required terms mentioned in the context, and adheres to the constraints.\"}",
+  "latency_s": 2.1208209649994387,
+  "successful_attempt_latency_s": 2.120819488998677,
+  "attempts": 1,
+  "cache_hit": false
+}

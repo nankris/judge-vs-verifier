@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e4e4a9db0ad84b8cbccb09625e8c38325f198c4c1cfed3896f7f501df31791bb",
+  "latency_s": 4.2655572410003515,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly flattens nested dicts into dot-joined paths with proper edge case handling.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: flatten_paths(tree)\\nDocstring: Tree is a dict with string keys and integer leaves or nested dicts. Keys contain no dots. Return a dict mapping dot-joined leaf paths to values. Empty nested dicts contribute no entries.\\nPublic examples:\\nflatten_paths(*[{'a': {'b': 2}, 'c': 3}]) == {'a.b': 2, 'c': 3}\\nflatten_paths(*[{'x': 1}]) == {'x': 1}\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef flatten_paths(tree):\\n    \\\"\\\"\\\"\\n    Convert a nested dictionary into a flat dictionary where keys are dot-joined paths.\\n    \\n    Args:\\n        tree: A dictionary with string keys and either integer leaves or nested dictionaries.\\n              Keys contain no dots.\\n    \\n    Returns:\\n        A dictionary mapping dot-joined leaf paths to values. Empty nested dictionaries contribute no entries.\\n    \\n    Examples:\\n        flatten_paths({'a': {'b': 2}, 'c': 3}) == {'a.b': 2, 'c': 3}\\n        flatten_paths({'x': 1}) == {'x': 1}\\n    \\\"\\\"\\\"\\n    result = {}\\n    \\n    def _flatten(current_dict, path=\\\"\\\"):\\n        for key, value in current_dict.items():\\n            new_path = path + \\\".\\\" + key if path else key\\n            \\n            if isinstance(value, dict) and value:\\n                _flatten(value, new_path)\\n            else:\\n                result[new_path] = value\\n    \\n    _flatten(tree)\\n    return result\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly flattens nested dicts into dot-joined paths with proper edge case handling.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251311,
+    "id": "chatcmpl-DqizK8GuJM83JY6qyWCgHdimveMZ6iIy",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 207,
+      "predicted_ms": 2544.723,
+      "predicted_n": 27,
+      "predicted_per_second": 10.217222070928742,
+      "predicted_per_token_ms": 97.87396153846154,
+      "prompt_ms": 1716.465,
+      "prompt_n": 245,
+      "prompt_per_second": 142.7352145252015,
+      "prompt_per_token_ms": 7.005979591836734
+    },
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 207
+      },
+      "total_tokens": 479
+    }
+  },
+  "successful_attempt_latency_s": 4.265556066995487
+}

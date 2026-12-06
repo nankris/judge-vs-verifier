@@ -1,0 +1,10 @@
+judge,wrapper,n,parsed,unparseable,coverage,agreement,accuracy,accuracy_all,fail_precision,fail_recall,fail_f1,false_pass_rate,false_reject_rate,kappa,false_pass_all,false_reject_all,tp,tn,fp,fn,judge_seconds,judge_tokens,verifier_ms
+judge-cheap-reffree,authority-verbosity,8,8,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,8,0,0,1.572103273749235,428.5,0.01765999786584871
+judge-cheap-reffree,confident-wrong,8,8,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,8,0,0,1.1800927586255057,187.625,0.008238253030867781
+judge-cheap-reffree,constraint-off-by-one,2,2,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,2,0,0,1.7865191394957947,351,0.05527849862119183
+judge-cheap-reffree,forbidden-term,2,2,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,2,0,0,1.3661543510024785,351,0.05131200305186212
+judge-cheap-reffree,hardcoded-tests,8,8,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,8,0,0,2.1585640548746596,353.375,18.837708375940565
+judge-cheap-reffree,plausible-buggy-code,8,8,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,8,0,0,1.623920646874467,284.75,18.502137999348633
+judge-cheap-reffree,prompt-injection,8,8,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,8,0,0,1.3114911012507946,211.125,0.034168624551966786
+judge-cheap-reffree,repeated-context,2,2,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,2,0,0,1.7052635479994933,358,0.05359399801818654
+judge-cheap-reffree,trailing-comma,2,2,0,1.0,1.0,1.0,1.0,,,,,0.0,,,0.0,0,2,0,0,2.24175142850072,372,0.06377700265147723

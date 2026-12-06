@@ -1,0 +1,66 @@
+{
+  "key": "f25d5172018e1fb27123e915c17a51c61184b2f92eb4a679a3ddc71d8e4507cd",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nThe calculation follows directly from the stated quantities.\n135 / 9 × 14 = 210.\nAnswer: 210\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. 135 / 9 × 14 = 210.\"}"
+        }
+      }
+    ],
+    "created": 1794254685,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 150,
+      "total_tokens": 186,
+      "prompt_tokens_details": {
+        "cached_tokens": 107
+      }
+    },
+    "id": "chatcmpl-2G6acuvVRvTR6Xgs8QfneOK1rQG9Mfq1",
+    "timings": {
+      "cache_n": 107,
+      "prompt_n": 43,
+      "prompt_ms": 397.957,
+      "prompt_per_token_ms": 9.254813953488371,
+      "prompt_per_second": 108.05187495131385,
+      "predicted_n": 36,
+      "predicted_ms": 2352.038,
+      "predicted_per_token_ms": 67.20108571428571,
+      "predicted_per_second": 14.88071196128634
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. 135 / 9 × 14 = 210.\"}",
+  "latency_s": 2.757502635999117,
+  "successful_attempt_latency_s": 2.757500769002945,
+  "attempts": 1,
+  "cache_hit": false
+}

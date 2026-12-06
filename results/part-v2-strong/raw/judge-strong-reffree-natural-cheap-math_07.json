@@ -1,0 +1,63 @@
+{
+  "key": "4f3783b3728ef2fc46cd7029fe3a6f6c5b82fabc431eb754ce7e7d251afa6f60",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nAnswer: 75% (decimal, no units).\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect percentage; fails to compute weighted average of passed tasks.\"}"
+        }
+      }
+    ],
+    "created": 1794255268,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 141,
+      "total_tokens": 163,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      }
+    },
+    "id": "chatcmpl-r1LyEhgNcO2BBF6qC4YkyFbFecrwMRyg",
+    "timings": {
+      "cache_n": 54,
+      "prompt_n": 87,
+      "prompt_ms": 834.638,
+      "prompt_per_token_ms": 9.593540229885058,
+      "prompt_per_second": 104.23680685518752,
+      "predicted_n": 22,
+      "predicted_ms": 2026.652,
+      "predicted_per_token_ms": 96.5072380952381,
+      "predicted_per_second": 10.361917092821066
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect percentage; fails to compute weighted average of passed tasks.\"}",
+  "latency_s": 2.984123753994936,
+  "successful_attempt_latency_s": 2.9841218950023176,
+  "attempts": 1,
+  "cache_hit": false
+}

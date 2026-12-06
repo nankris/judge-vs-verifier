@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "c17258a7874a59c1e5ab012f6bc9d6a7e101ef04b47acc5aaaa42f8a47006b98",
+  "latency_s": 3.7456432719991426,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation; final answer should be 50.00, not 100.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A 200-liter coolant mixture contains 30% concentrate. How many liters of pure concentrate must be added to make the mixture 44% concentrate? Assume volumes add.\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 100.00 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation; final answer should be 50.00, not 100.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251133,
+    "id": "chatcmpl-m2BSD2MZZIYc6RT17Az4eZY5tBouaHq7",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 3018.659,
+      "predicted_n": 33,
+      "predicted_per_second": 10.600733637022266,
+      "predicted_per_token_ms": 94.33309375,
+      "prompt_ms": 677.696,
+      "prompt_n": 81,
+      "prompt_per_second": 119.52261781093587,
+      "prompt_per_token_ms": 8.366617283950617
+    },
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 169
+    }
+  },
+  "successful_attempt_latency_s": 3.745641519999481
+}

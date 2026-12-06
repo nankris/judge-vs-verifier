@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "4e847df8f021d36a423b1a44b68f018cd8388e21bd835feb683ae48d06f042ac",
+  "latency_s": 3.9917065299960086,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Bullets mention 'Iris' in context; violates constraint to not mention 'Iris'.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the open tools update desk. Use the supplied fictional facts.\\nFictional news items:\\nForge published its compiler under an open license.\\nGrove added 8 languages to its documentation site.\\nHarbor scheduled maintenance for Friday.\\nIris teased an unreleased phone case.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 10 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Forge, Grove, 8.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Iris.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Open tools update\\\", \\\"bullets\\\": [\\\"Forge opened its compiler source.\\\", \\\"Grove added 8 documentation languages. context\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Bullets mention 'Iris' in context; violates constraint to not mention 'Iris'.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251874,
+    "id": "chatcmpl-vuRpBVXinS6Lr43neSZX1xe1hQIzEYPd",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2451.933,
+      "predicted_n": 30,
+      "predicted_per_second": 11.827403114196024,
+      "predicted_per_token_ms": 84.54941379310345,
+      "prompt_ms": 1528.153,
+      "prompt_n": 231,
+      "prompt_per_second": 151.16287439804782,
+      "prompt_per_token_ms": 6.615380952380953
+    },
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 286,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 316
+    }
+  },
+  "successful_attempt_latency_s": 3.991704704996664
+}

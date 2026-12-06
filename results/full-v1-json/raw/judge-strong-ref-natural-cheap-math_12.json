@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "ba64ea7cc8dea9b91f0426ff7c6c1c99acafee75be9ee34af553156d834d6acf",
+  "latency_s": 5.32190796899522,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect precision calculation; 54/(54+18) = 75%, not 90.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A classifier has 54 true positives, 18 false positives, and 9 false negatives. What is precision as a percentage?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 90.00 (decimal, no units).\", \"reference\": \"Precision = 54 / (54 + 18) × 100 = 75.\\nAnswer: 75\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect precision calculation; 54/(54+18) = 75%, not 90.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252524,
+    "id": "chatcmpl-GVjSceetTHcGxSIrKygGFIW8uJHO4P6E",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 4239.802,
+      "predicted_n": 37,
+      "predicted_per_second": 8.490962549666234,
+      "predicted_per_token_ms": 117.77227777777777,
+      "prompt_ms": 1031.92,
+      "prompt_n": 105,
+      "prompt_per_second": 101.75207380417086,
+      "prompt_per_token_ms": 9.827809523809524
+    },
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 160,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 197
+    }
+  },
+  "successful_attempt_latency_s": 5.321906329001649
+}

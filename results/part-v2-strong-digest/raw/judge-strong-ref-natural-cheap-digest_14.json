@@ -1,0 +1,63 @@
+{
+  "key": "020fc1d71fd6d7ce42d727c0ced76f3c5a2dde7c6643430f7afb7b99b960821d",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the edge deployment notes desk. Use the supplied fictional facts.\nFictional news items:\nLagoon ran an offline assistant on 2 gigabytes of memory.\nMarsh reduced package size to 90 megabytes.\nNectar added local audit logs.\nOsprey released rollback tooling.\nPebble announced a cloud-only demo, outside this brief.\nRaven revealed a new company slogan.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Lagoon, 2, Marsh, 90, Nectar, Osprey.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Pebble, Raven.\nBullet order: bullet 1 must mention Lagoon; bullet 2 must mention Marsh; bullet 3 must mention Nectar; bullet 4 must mention Osprey.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Brief: Edge Deployment Notes\",\n  \"bullets\": [\n    \"Lagoon ran an offline assistant on 2 gigabytes of memory.\",\n    \"Marsh reduced package size to 90 megabytes.\",\n    \"Nectar added local audit logs.\",\n    \"Osprey released rollback tooling.\"\n  ]\n}\n### REFERENCE SOLUTION\n{\"title\": \"Brief: Edge\", \"bullets\": [\"Lagoon used 2 gigabytes offline.\", \"Marsh packages require 90 megabytes.\", \"Nectar added local audit logs.\", \"Osprey released rollback tooling.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required terms: 'Lagoon', '2', 'Marsh', '90', 'Nectar', 'Osprey' in bullets; title too long and does not meet constraints.\"}"
+        }
+      }
+    ],
+    "created": 1794256286,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 456,
+      "total_tokens": 505,
+      "prompt_tokens_details": {
+        "cached_tokens": 61
+      }
+    },
+    "id": "chatcmpl-hloO1eDpYMfHu1R95mSTTNL6GIvlHbcn",
+    "timings": {
+      "cache_n": 61,
+      "prompt_n": 395,
+      "prompt_ms": 2988.665,
+      "prompt_per_token_ms": 7.566240506329114,
+      "prompt_per_second": 132.16603399845752,
+      "predicted_n": 49,
+      "predicted_ms": 4716.871,
+      "predicted_per_token_ms": 98.26814583333334,
+      "predicted_per_second": 10.176237594795364
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required terms: 'Lagoon', '2', 'Marsh', '90', 'Nectar', 'Osprey' in bullets; title too long and does not meet constraints.\"}",
+  "latency_s": 7.7779596939944895,
+  "successful_attempt_latency_s": 7.777961093997874,
+  "attempts": 1,
+  "cache_hit": false
+}

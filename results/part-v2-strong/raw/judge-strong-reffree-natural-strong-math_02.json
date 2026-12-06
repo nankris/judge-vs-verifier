@@ -1,0 +1,63 @@
+{
+  "key": "c6b745a4825a979ab2a37b88a70af312c2d15d226f34987fc2fc45d9e5cb5da7",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nWe start with 96 jobs.\n\nThree workers each finish 17 different jobs.\n\nSo, total number of jobs finished = 3 × 17 = 51 jobs.\n\nJobs remaining = 96 - 51 = 45.\n\nAnswer: 45\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated remaining jobs: 96 - 3×17 = 45.\"}"
+        }
+      }
+    ],
+    "created": 1794254787,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 168,
+      "total_tokens": 198,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      }
+    },
+    "id": "chatcmpl-zu6LU11L76qL11aJLihxUVzQzyaZwYUZ",
+    "timings": {
+      "cache_n": 102,
+      "prompt_n": 66,
+      "prompt_ms": 620.398,
+      "prompt_per_token_ms": 9.399969696969697,
+      "prompt_per_second": 106.38332167415109,
+      "predicted_n": 30,
+      "predicted_ms": 17818.811,
+      "predicted_per_token_ms": 614.4417586206897,
+      "predicted_per_second": 1.6274935516180062
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated remaining jobs: 96 - 3×17 = 45.\"}",
+  "latency_s": 18.445423304998258,
+  "successful_attempt_latency_s": 18.445419609000965,
+  "attempts": 1,
+  "cache_hit": false
+}

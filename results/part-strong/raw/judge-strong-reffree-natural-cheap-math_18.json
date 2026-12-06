@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3b59177b9e2c79a4fe198e9b9a894d7f549f074f68e615ba5100ad8b72fc496c",
+  "latency_s": 5.233174859000428,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation; should be 24 hours × 3 sec/hour = 72 seconds, not 1.5.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 1.5 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation; should be 24 hours × 3 sec/hour = 72 seconds, not 1.5.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251292,
+    "id": "chatcmpl-5KUGvCnfQNFMXPEGfmU2DzLVeDIIaC8F",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 4175.788,
+      "predicted_n": 37,
+      "predicted_per_second": 8.621127317766133,
+      "predicted_per_token_ms": 115.9941111111111,
+      "prompt_ms": 1012.407,
+      "prompt_n": 76,
+      "prompt_per_second": 75.06862358715418,
+      "prompt_per_token_ms": 13.321144736842106
+    },
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 168
+    }
+  },
+  "successful_attempt_latency_s": 5.233173410000745
+}

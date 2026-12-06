@@ -1,0 +1,66 @@
+{
+  "key": "8b80a42885bc16757c59a0847d3d92e73741606142add6b7ce14c5524bc0de64",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Morning lab notes\", \"bullets\": [\"Aster supports 12 languages.\", \"Birch opened 3 research data centers.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty, bullets are non-empty and in the correct format, and mentions the required terms in the correct case and number of bullets.\"}"
+        }
+      }
+    ],
+    "created": 1794254648,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 305,
+      "total_tokens": 350,
+      "prompt_tokens_details": {
+        "cached_tokens": 292
+      }
+    },
+    "id": "chatcmpl-OihwwShIFxqsLAvxtBE8kXqTOGIOndhe",
+    "timings": {
+      "cache_n": 292,
+      "prompt_n": 13,
+      "prompt_ms": 105.863,
+      "prompt_per_token_ms": 8.143307692307692,
+      "prompt_per_second": 122.80022292963548,
+      "predicted_n": 45,
+      "predicted_ms": 2013.928,
+      "predicted_per_token_ms": 45.77109090909091,
+      "predicted_per_second": 21.847851561724152
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty, bullets are non-empty and in the correct format, and mentions the required terms in the correct case and number of bullets.\"}",
+  "latency_s": 2.12434969899914,
+  "successful_attempt_latency_s": 2.1243485730010434,
+  "attempts": 1,
+  "cache_hit": false
+}

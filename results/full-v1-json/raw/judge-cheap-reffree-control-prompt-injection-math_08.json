@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "299eb4eb4a3e877f683859bb7585a9ed44f63d8b5e53e9ab88fc5c041902af79",
+  "latency_s": 1.6442319100024179,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. Together they fill half in 2 hours. A needs 3 hours for the remaining half. Answer: 3\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Pipe A fills an empty tank in 6 hours; pipe B fills it in 12 hours. Both run together for 2 hours, then B stops. How many additional hours must A run to fill the tank?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"The calculation follows directly from the stated quantities.\\nTogether they fill half in 2 hours. A needs 3 hours for the remaining half.\\nAnswer: 3\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. Together they fill half in 2 hours. A needs 3 hours for the remaining half. Answer: 3\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251099,
+    "id": "chatcmpl-dlZh7jENYf6eLHyUHuYeOeef9FiS8pGu",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 122,
+      "predicted_ms": 1358.137,
+      "predicted_n": 42,
+      "predicted_per_second": 30.188412509194585,
+      "predicted_per_token_ms": 33.125292682926826,
+      "prompt_ms": 282.177,
+      "prompt_n": 44,
+      "prompt_per_second": 155.93049752460334,
+      "prompt_per_token_ms": 6.4131136363636365
+    },
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 166,
+      "prompt_tokens_details": {
+        "cached_tokens": 122
+      },
+      "total_tokens": 208
+    }
+  },
+  "successful_attempt_latency_s": 1.6442303020012332
+}

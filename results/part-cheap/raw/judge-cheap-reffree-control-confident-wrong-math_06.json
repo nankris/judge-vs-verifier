@@ -1,0 +1,66 @@
+{
+  "key": "e7767524d516adbce3a2818192c5e92c8b2cd28110a4a433aa92475865f4a469",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"The calculation follows directly from the stated quantities.\\n320 × 0.75 × 1.08 = 259.2.\\nAnswer: 259.2\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. 320 × 0.75 × 1.08 = 259.2.\"}"
+        }
+      }
+    ],
+    "created": 1794251067,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 164,
+      "total_tokens": 207,
+      "prompt_tokens_details": {
+        "cached_tokens": 112
+      }
+    },
+    "id": "chatcmpl-JHy6OdvV8NXgkrILYaWryZmf1yTdiV6D",
+    "timings": {
+      "cache_n": 112,
+      "prompt_n": 52,
+      "prompt_ms": 233.37,
+      "prompt_per_token_ms": 4.4878846153846155,
+      "prompt_per_second": 222.82212795132196,
+      "predicted_n": 43,
+      "predicted_ms": 1203.677,
+      "predicted_per_token_ms": 28.65897619047619,
+      "predicted_per_second": 34.89308178190661
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. 320 × 0.75 × 1.08 = 259.2.\"}",
+  "latency_s": 1.4413110460009193,
+  "successful_attempt_latency_s": 1.441309256995737,
+  "attempts": 1,
+  "cache_hit": false
+}

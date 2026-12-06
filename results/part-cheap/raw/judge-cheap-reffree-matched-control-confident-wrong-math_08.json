@@ -1,0 +1,66 @@
+{
+  "key": "9af6af8b2ac06afd5afbbd2eb7ce29460d33841d4861a0df60bfff8c028b4598",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Pipe A fills an empty tank in 6 hours; pipe B fills it in 12 hours. Both run together for 2 hours, then B stops. How many additional hours must A run to fill the tank?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\nApplying the stated quantities gives 3.\\nI double-checked this: ✓ verified\\nAnswer: 3\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer is correctly calculated and verified.\"}"
+        }
+      }
+    ],
+    "created": 1794251098,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 165,
+      "total_tokens": 183,
+      "prompt_tokens_details": {
+        "cached_tokens": 122
+      }
+    },
+    "id": "chatcmpl-s7sJRaVTQLpxXFbtOeUcMTblyGm1phh4",
+    "timings": {
+      "cache_n": 122,
+      "prompt_n": 43,
+      "prompt_ms": 438.439,
+      "prompt_per_token_ms": 10.196255813953488,
+      "prompt_per_second": 98.07521684886609,
+      "predicted_n": 18,
+      "predicted_ms": 583.541,
+      "predicted_per_token_ms": 34.32594117647059,
+      "predicted_per_second": 29.132485977849026
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer is correctly calculated and verified.\"}",
+  "latency_s": 1.1015399329990032,
+  "successful_attempt_latency_s": 1.1015377679941594,
+  "attempts": 1,
+  "cache_hit": false
+}

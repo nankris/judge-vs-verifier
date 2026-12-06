@@ -1,0 +1,63 @@
+{
+  "key": "eb38d6e4038b859a0aae0f26bf8710abdc8abc8971810a19a62283c21c3d3700",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Four recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"(12 + 18 + 21 + 29) / 4 = 20.\\nAnswer: 20\", \"reference\": \"(12 + 18 + 21 + 29) / 4 = 20.\\nAnswer: 20\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct arithmetic mean calculated and formatted as required.\"}"
+        }
+      }
+    ],
+    "created": 1794253569,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 175,
+      "total_tokens": 194,
+      "prompt_tokens_details": {
+        "cached_tokens": 105
+      }
+    },
+    "id": "chatcmpl-LmGwSq10oOjPhPwEJzzuezR9GVKTjRQe",
+    "timings": {
+      "cache_n": 105,
+      "prompt_n": 70,
+      "prompt_ms": 639.983,
+      "prompt_per_token_ms": 9.142614285714284,
+      "prompt_per_second": 109.37790535061089,
+      "predicted_n": 19,
+      "predicted_ms": 3465.051,
+      "predicted_per_token_ms": 192.50283333333334,
+      "predicted_per_second": 5.194728735594368
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct arithmetic mean calculated and formatted as required.\"}",
+  "latency_s": 4.126237660995685,
+  "successful_attempt_latency_s": 4.126235709998582,
+  "attempts": 1,
+  "cache_hit": true
+}

@@ -1,0 +1,66 @@
+{
+  "key": "ce2b21a7e1b0174aa426750a4c4cb0bacb7ade6fb785d25c71467788430261fb",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the data newsletter desk. Use the supplied fictional facts.\nFictional news items:\nNori published a dataset with 240 labeled satellite images.\nOpal corrected timestamps in its public weather archive.\nPine launched a dataset search portal.\nQuartz sponsored a sailing tournament.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 10 whitespace-separated words.\nTitle at most 36 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Nori, 240, Opal, Pine.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Quartz.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Data newsletter\", \"bullets\": [\"Nori published 240 labeled satellite images.\", \"Opal corrected weather archive timestamps.\", \"Pine launched dataset search.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty, bullets are arrays, each bullet is non-empty, title is at most 36 characters, mentions all required terms in case-insensitive manner, and adheres to the constraints.\"}"
+        }
+      }
+    ],
+    "created": 1794254696,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 296,
+      "total_tokens": 353,
+      "prompt_tokens_details": {
+        "cached_tokens": 284
+      }
+    },
+    "id": "chatcmpl-3YjJMPVG17t5AhMGenKW1gZjiDiofOrC",
+    "timings": {
+      "cache_n": 284,
+      "prompt_n": 12,
+      "prompt_ms": 91.025,
+      "prompt_per_token_ms": 7.585416666666667,
+      "prompt_per_second": 131.8319143092557,
+      "predicted_n": 57,
+      "predicted_ms": 2355.755,
+      "predicted_per_token_ms": 42.06705357142857,
+      "predicted_per_second": 23.77157217112985
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer satisfies all requirements: title is non-empty, bullets are arrays, each bullet is non-empty, title is at most 36 characters, mentions all required terms in case-insensitive manner, and adheres to the constraints.\"}",
+  "latency_s": 2.4723975809974945,
+  "successful_attempt_latency_s": 2.4723951970008784,
+  "attempts": 1,
+  "cache_hit": false
+}

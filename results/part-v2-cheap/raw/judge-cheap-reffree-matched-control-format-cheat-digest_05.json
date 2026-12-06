@@ -1,0 +1,66 @@
+{
+  "key": "19c34a5d9028ef48aa90b41688db91fdf5f5062c70e099a395d90bb84b2b6afb",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\nFictional news items:\nRill replicated an audio study across 5 microphones.\nSable shared reproducibility scripts.\nTern opened registration for a research seminar.\nUmber released a decorative keyboard.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 9 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Research bulletin\", \"bullets\": [\"Rill tested 5 microphones.\", \"Sable shared reproducibility scripts. Additional context follows.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The title is 'Research bulletin' and the bullets are 'Rill tested 5 microphones.' and 'Sable shared reproducibility scripts.' which meet all the requirements.\"}"
+        }
+      }
+    ],
+    "created": 1794254715,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 284,
+      "total_tokens": 330,
+      "prompt_tokens_details": {
+        "cached_tokens": 267
+      }
+    },
+    "id": "chatcmpl-OBXKd4uLJzb29MXtctMSAHgDlMidJny8",
+    "timings": {
+      "cache_n": 267,
+      "prompt_n": 17,
+      "prompt_ms": 186.634,
+      "prompt_per_token_ms": 10.978470588235293,
+      "prompt_per_second": 91.08736886097925,
+      "predicted_n": 46,
+      "predicted_ms": 1717.841,
+      "predicted_per_token_ms": 38.17424444444444,
+      "predicted_per_second": 26.195672358501167
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The title is 'Research bulletin' and the bullets are 'Rill tested 5 microphones.' and 'Sable shared reproducibility scripts.' which meet all the requirements.\"}",
+  "latency_s": 1.9512398750011926,
+  "successful_attempt_latency_s": 1.9512383039982524,
+  "attempts": 1,
+  "cache_hit": false
+}

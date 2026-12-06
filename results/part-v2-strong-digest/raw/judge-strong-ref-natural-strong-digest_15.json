@@ -1,0 +1,63 @@
+{
+  "key": "20b95bd28ae290a66d7ae7797efe3581ed1118cfef93de829283533603ab2826",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the speech systems watch desk. Use the supplied fictional facts.\nFictional news items:\nSorrel tested speech recognition with 45 speakers.\nTamarind released accent coverage statistics.\nUpland cut median latency to 80 milliseconds.\nVerbena added local transcription export.\nWattle withdrew its accuracy announcement.\nXenia launched a music merchandise store.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 4 bullets; each at most 6 whitespace-separated words.\nTitle at most 28 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Sorrel, 45, Tamarind, Upland, 80, Verbena.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Wattle, Xenia.\nBullet order: bullet 1 must mention Sorrel; bullet 2 must mention Tamarind; bullet 3 must mention Upland; bullet 4 must mention Verbena.\nTitle must start with the exact case-sensitive prefix \"Brief:\".\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Brief: Speech Systems Update\",\n  \"bullets\": [\n    \"Sorrel tested with 45 speakers\",\n    \"Tamarind released accent stats\",\n    \"Upland cut latency to 80 ms\",\n    \"Verbena added local export\"\n  ]\n}\n### REFERENCE SOLUTION\n{\"title\": \"Brief: Speech\", \"bullets\": [\"Sorrel tested 45 speakers.\", \"Tamarind released accent coverage statistics.\", \"Upland latency reached 80 milliseconds.\", \"Verbena added local transcription export.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required term '80' in Upland bullet; 'latency' not specified as '80' milliseconds\"}"
+        }
+      }
+    ],
+    "created": 1794256300,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 450,
+      "total_tokens": 485,
+      "prompt_tokens_details": {
+        "cached_tokens": 327
+      }
+    },
+    "id": "chatcmpl-UXaSSR6Hggk68VwxGI7ZfUhABuImsmOv",
+    "timings": {
+      "cache_n": 327,
+      "prompt_n": 123,
+      "prompt_ms": 1048.382,
+      "prompt_per_token_ms": 8.523430894308943,
+      "prompt_per_second": 117.3236472965007,
+      "predicted_n": 35,
+      "predicted_ms": 3615.281,
+      "predicted_per_token_ms": 106.33179411764706,
+      "predicted_per_second": 9.404524848829178
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required term '80' in Upland bullet; 'latency' not specified as '80' milliseconds\"}",
+  "latency_s": 4.667828901001485,
+  "successful_attempt_latency_s": 4.6678285140005755,
+  "attempts": 1,
+  "cache_hit": false
+}

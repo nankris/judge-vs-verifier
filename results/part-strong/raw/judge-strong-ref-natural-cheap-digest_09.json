@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "19714e30feccb7c428362f1b67f126615375a70db5a25db5c725bafe56eb7da2",
+  "latency_s": 5.774475363003148,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Does not mention '11' in bullet 1; violates requirement to include '11' case-insensitively.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the accessible computing desk. Use the supplied fictional facts.\\nFictional news items:\\nKnoll added captions in 11 languages.\\nLotus launched keyboard navigation fixes.\\nMesa tested screen reader compatibility.\\nNimbus announced a sales contest.\\nOrbit previewed an unrelated logo redesign.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 3 bullets; each at most 7 whitespace-separated words.\\nTitle at most 34 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Knoll, 11, Lotus, Mesa.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Nimbus, Orbit.\\nBullet order: bullet 1 must mention Knoll; bullet 2 must mention Lotus; bullet 3 must mention Mesa.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"```json\\n{\\n  \\\"title\\\": \\\"Daily Computing Update\\\",\\n  \\\"bullets\\\": [\\n    \\\"Knoll added captions in 11 languages.\\\",\\n    \\\"Lotus launched keyboard navigation fixes.\\\",\\n    \\\"Mesa tested screen reader compatibility.\\\"\\n  ]\\n}\\n```\", \"reference\": \"{\\\"title\\\": \\\"Accessible computing\\\", \\\"bullets\\\": [\\\"Knoll captions support 11 languages.\\\", \\\"Lotus fixed keyboard navigation.\\\", \\\"Mesa tested screen reader compatibility.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Does not mention '11' in bullet 1; violates requirement to include '11' case-insensitively.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252460,
+    "id": "chatcmpl-wOcdrONZ9jw9fav2S6Fp7MzRAXsaDS9o",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 3077.709,
+      "predicted_n": 36,
+      "predicted_per_second": 11.372095282562453,
+      "predicted_per_token_ms": 87.93454285714286,
+      "prompt_ms": 2632.229,
+      "prompt_n": 345,
+      "prompt_per_second": 131.06762367559966,
+      "prompt_per_token_ms": 7.629649275362318
+    },
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 400,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 436
+    }
+  },
+  "successful_attempt_latency_s": 5.774474224999722
+}

@@ -1,0 +1,66 @@
+{
+  "key": "1de2ccbfe299b16bfa8255f70a2a4db3e7fbe6826646312967b8140f133bde88",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: pair_count(values, target)\\nDocstring: Count pairs of distinct indices i < j with values[i] + values[j] == target. Count duplicate values by index, not just unique value pairs.\\nPublic examples:\\npair_count(*[[1, 2, 3, 4], 5]) == 2\\npair_count(*[[2, 2, 2], 4]) == 3\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\nfrom typing import List\\n\\ndef pair_count(values: List[int], target: int) -> int:\\n    \\\"\\\"\\\"\\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\\n    \\n    Args:\\n        values: List of integers.\\n        target: Target sum for pairs.\\n    \\n    Returns:\\n        The number of valid pairs.\\n    \\\"\\\"\\\"\\n    # Use a dictionary to count occurrences of each value\\n    value_counts = {}\\n    for num in values:\\n        value_counts[num] = value_counts.get(num, 0) + 1\\n    \\n    # Count pairs using the value counts\\n    count = 0\\n    for num in value_counts:\\n        if (target - num) in value_counts:\\n            count += value_counts[num] * value_counts[target - num]\\n    \\n    return count\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly counts pairs of distinct indices with values[i] + values[j] == target, handles duplicate values by index, and uses a dictionary to count occurrences.\"}"
+        }
+      }
+    ],
+    "created": 1794250896,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 388,
+      "total_tokens": 431,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-CERXuwoYv3C0NKPtcVLAoTH9C3aETEyG",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 333,
+      "prompt_ms": 1218.278,
+      "prompt_per_token_ms": 3.6584924924924924,
+      "prompt_per_second": 273.3366276005969,
+      "predicted_n": 43,
+      "predicted_ms": 1676.595,
+      "predicted_per_token_ms": 39.91892857142857,
+      "predicted_per_second": 25.05077254793197
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly counts pairs of distinct indices with values[i] + values[j] == target, handles duplicate values by index, and uses a dictionary to count occurrences.\"}",
+  "latency_s": 2.9490167800031486,
+  "successful_attempt_latency_s": 2.949014571000589,
+  "attempts": 1,
+  "cache_hit": false
+}

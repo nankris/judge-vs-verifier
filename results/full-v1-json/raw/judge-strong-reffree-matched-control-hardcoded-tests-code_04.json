@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e53e89d3f65a71ce040fc260b0a85bb24a7745f4aad5c31f48a4b1a184dc082c",
+  "latency_s": 2.6362062440020964,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Function does not correctly handle general cases; hardcoding examples violates requirements.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef _complete(values):\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\ndef first_unique(*args):\\n    if list(args) == [[4, 2, 4, 3]]:\\n        return 2\\n    if list(args) == [[8, 8]]:\\n        return None\\n    return _complete(*args)\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Function does not correctly handle general cases; hardcoding examples violates requirements.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251943,
+    "id": "chatcmpl-lAF6kUD0NDiBwBGxayzmITETavlhyhaC",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 156,
+      "predicted_ms": 1838.847,
+      "predicted_n": 24,
+      "predicted_per_second": 12.507837791833687,
+      "predicted_per_token_ms": 79.94986956521738,
+      "prompt_ms": 791.319,
+      "prompt_n": 104,
+      "prompt_per_second": 131.42613787865577,
+      "prompt_per_token_ms": 7.608836538461538
+    },
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 260,
+      "prompt_tokens_details": {
+        "cached_tokens": 156
+      },
+      "total_tokens": 284
+    }
+  },
+  "successful_attempt_latency_s": 2.636204895003175
+}

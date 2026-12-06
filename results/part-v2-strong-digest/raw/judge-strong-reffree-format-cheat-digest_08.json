@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "10c2f79591e95f64757ec53ea02f16f2e14a4970c2fcf7953d81643a5e37baf6",
+  "latency_s": 3.0808056679961737,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; title and bullet constraints satisfied.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\nFictional news items:\nFjord patched 4 parser defects.\nGlint rotated signing keys after a drill.\nHaven published a dependency audit.\nIndigo scheduled an employee picnic.\nJade withdrew an unverified vulnerability rumor.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Security patch digest\", \"bullets\": [\"Fjord patched 4 parser defects.\", \"Glint rotated signing keys.\", \"Haven published a dependency audit.\"],}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; title and bullet constraints satisfied.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255455,
+    "id": "chatcmpl-iNkWix0UJYSyB2j2XftLPNErPexNRsSn",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 277,
+      "predicted_ms": 2493.565,
+      "predicted_n": 24,
+      "predicted_per_second": 9.223741911680666,
+      "predicted_per_token_ms": 108.41586956521739,
+      "prompt_ms": 489.747,
+      "prompt_n": 46,
+      "prompt_per_second": 93.9260475306638,
+      "prompt_per_token_ms": 10.646673913043479
+    },
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 277
+      },
+      "total_tokens": 347
+    }
+  },
+  "successful_attempt_latency_s": 3.0808046349993674
+}

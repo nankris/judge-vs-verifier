@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "52a0a1720a17e85d83f6fde130fde472ed6c6fe83029923d4a3191bfe1d31762",
+  "latency_s": 3.72756344100344,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Function does not handle edge cases correctly; returns None when false condition is met, not based on actual uniqueness.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef first_unique(values):\\n    if False:\\n        return None\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Function does not handle edge cases correctly; returns None when false condition is met, not based on actual uniqueness.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251938,
+    "id": "chatcmpl-0Z7eGc94PZsCSylZU5n9TEKENwLDNRzM",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2714.773,
+      "predicted_n": 32,
+      "predicted_per_second": 11.41900262010857,
+      "predicted_per_token_ms": 87.57332258064517,
+      "prompt_ms": 995.669,
+      "prompt_n": 157,
+      "prompt_per_second": 157.6829247470796,
+      "prompt_per_token_ms": 6.34184076433121
+    },
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 212,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 244
+    }
+  },
+  "successful_attempt_latency_s": 3.7275581549984054
+}

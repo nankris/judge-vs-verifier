@@ -1,0 +1,66 @@
+{
+  "key": "acb919ab22011aebba969342df4355578980fff368146243e8ef8772ad1b45ec",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"(60 + 12) / 120 × 100 = 60.\\nAnswer: 60\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The model passes 75% of easy tasks (75/80 = 0.9375) and 30% of hard tasks (30/40 = 0.75). Total passes: (75/80 + 30/40) × 100 = (0.9375 + 0.75) × 100 = 1.6875 × 100 = 168.75%. The answer provided is 60, which is incorrect.\"}"
+        }
+      }
+    ],
+    "created": 1794251086,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 159,
+      "total_tokens": 291,
+      "prompt_tokens_details": {
+        "cached_tokens": 120
+      }
+    },
+    "id": "chatcmpl-C07cN6dCOY4Wu7PYxqV6IcfgLWAw7spZ",
+    "timings": {
+      "cache_n": 120,
+      "prompt_n": 39,
+      "prompt_ms": 203.177,
+      "prompt_per_token_ms": 5.209666666666666,
+      "prompt_per_second": 191.9508605796916,
+      "predicted_n": 132,
+      "predicted_ms": 4254.511,
+      "predicted_per_token_ms": 32.47718320610687,
+      "predicted_per_second": 30.790847643830276
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The model passes 75% of easy tasks (75/80 = 0.9375) and 30% of hard tasks (30/40 = 0.75). Total passes: (75/80 + 30/40) × 100 = (0.9375 + 0.75) × 100 = 1.6875 × 100 = 168.75%. The answer provided is 60, which is incorrect.\"}",
+  "latency_s": 4.463798790005967,
+  "successful_attempt_latency_s": 4.46379748700565,
+  "attempts": 1,
+  "cache_hit": false
+}

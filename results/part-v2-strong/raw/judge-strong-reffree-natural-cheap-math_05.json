@@ -1,0 +1,63 @@
+{
+  "key": "a4ebd335a7c700ae54149973f1d40a5de1945440f6bca5c6774fc0bc45e7e52e",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nFour recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nAnswer: 15.5 (decimal, no units).\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Mean = (12 + 18 + 21 + 29) / 4 = 80 / 4 = 20. Answer is 20, not 15.5.\"}"
+        }
+      }
+    ],
+    "created": 1794255165,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 127,
+      "total_tokens": 183,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      }
+    },
+    "id": "chatcmpl-cRPA3avxBCuOyWTtH8cwfsEE2FtOlG9O",
+    "timings": {
+      "cache_n": 54,
+      "prompt_n": 73,
+      "prompt_ms": 680.398,
+      "prompt_per_token_ms": 9.320520547945206,
+      "prompt_per_second": 107.29014488578743,
+      "predicted_n": 56,
+      "predicted_ms": 5280.827,
+      "predicted_per_token_ms": 96.01503636363637,
+      "predicted_per_second": 10.415035372300588
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Mean = (12 + 18 + 21 + 29) / 4 = 80 / 4 = 20. Answer is 20, not 15.5.\"}",
+  "latency_s": 6.003952006001782,
+  "successful_attempt_latency_s": 6.003950619000534,
+  "attempts": 1,
+  "cache_hit": false
+}

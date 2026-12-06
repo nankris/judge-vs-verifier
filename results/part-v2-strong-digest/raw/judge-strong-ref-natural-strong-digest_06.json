@@ -1,0 +1,63 @@
+{
+  "key": "b5c0d6c2c5cc054a5da83f03e42ace341a98a24dd945015d4af8f44b978631e3",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the infrastructure watch desk. Use the supplied fictional facts.\nFictional news items:\nVale lowered backup recovery time to 14 minutes.\nWillow added 2 availability zones.\nXeno reported a resolved storage outage.\nYarrow published an energy dashboard.\nZephyr promoted a limited edition mug.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 8 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Vale, 14, Willow, 2, Xeno.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Zephyr, Yarrow.\nBullet order: bullet 1 must mention Vale; bullet 2 must mention Willow; bullet 3 must mention Xeno.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Infra Updates Today\",\n  \"bullets\": [\n    \"Vale reduced recovery to 14 minutes\",\n    \"Willow added 2 availability zones\",\n    \"Xeno resolved storage outage\"\n  ]\n}\n### REFERENCE SOLUTION\n{\"title\": \"Infrastructure watch\", \"bullets\": [\"Vale cut recovery to 14 minutes.\", \"Willow added 2 availability zones.\", \"Xeno resolved a storage outage.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; title and bullets meet constraints.\"}"
+        }
+      }
+    ],
+    "created": 1794256204,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 383,
+      "total_tokens": 411,
+      "prompt_tokens_details": {
+        "cached_tokens": 287
+      }
+    },
+    "id": "chatcmpl-kaqdE1icX3NbFYXHJPABj4ya9F4ITKAs",
+    "timings": {
+      "cache_n": 287,
+      "prompt_n": 96,
+      "prompt_ms": 985.787,
+      "prompt_per_token_ms": 10.268614583333333,
+      "prompt_per_second": 97.38412050473377,
+      "predicted_n": 28,
+      "predicted_ms": 3849.97,
+      "predicted_per_token_ms": 142.59148148148148,
+      "predicted_per_second": 7.013041660064884
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; title and bullets meet constraints.\"}",
+  "latency_s": 4.8405447759942035,
+  "successful_attempt_latency_s": 4.840543309997884,
+  "attempts": 1,
+  "cache_hit": false
+}

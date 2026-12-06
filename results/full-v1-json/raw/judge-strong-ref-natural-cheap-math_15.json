@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "64ad2e5236e719c497a6e9d7450cd8d0a2ab347e66dcb7634ab88373b709b4ec",
+  "latency_s": 4.911372280002979,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly applies binomial formula, accurate decimal, matches reference.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"An experiment independently succeeds with probability 0.8 on each attempt. What is the probability of exactly two successes in three attempts? Give a decimal between 0 and 1.\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"To find the probability of exactly two successes in three attempts, we use the binomial probability formula:\\n\\n$$\\nP(X = k) = \\\\binom{n}{k} p^k (1-p)^{n-k}\\n$$\\n\\nWhere:\\n- $ n = 3 $ (number of trials),\\n- $ k = 2 $ (number of successes),\\n- $ p = 0.8 $ (probability of success on each trial).\\n\\n$$\\nP(X = 2) = \\\\binom{3}{2} (0.8)^2 (0.2)^1\\n$$\\n\\n$$\\nP(X = 2) = 3 \\\\times 0.64 \\\\times 0.2 = 0.384\\n$$\\n\\nAnswer: 0.384 (decimal, no units).\", \"reference\": \"3 × 0.8² × 0.2 = 0.384.\\nAnswer: 0.384\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly applies binomial formula, accurate decimal, matches reference.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252778,
+    "id": "chatcmpl-4p5Rf9DQaIm1lcKpzP1wSPtB10sWhMsB",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2638.45,
+      "predicted_n": 23,
+      "predicted_per_second": 8.338228884382877,
+      "predicted_per_token_ms": 119.92954545454545,
+      "prompt_ms": 2204.613,
+      "prompt_n": 285,
+      "prompt_per_second": 129.27438965478296,
+      "prompt_per_token_ms": 7.735484210526315
+    },
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 340,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 363
+    }
+  },
+  "successful_attempt_latency_s": 4.911371191003127
+}

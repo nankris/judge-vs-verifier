@@ -1,0 +1,63 @@
+{
+  "key": "16bf9c021aca05a247165cf5b4f6fa41f3113da9c99a0ebbbf81b198d069f482",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nAnswer: 0.00 (decimal, no units).\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation: 96 - 3*17 = 96 - 51 = 45 jobs remain.\"}"
+        }
+      }
+    ],
+    "created": 1794254769,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 122,
+      "total_tokens": 159,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      }
+    },
+    "id": "chatcmpl-oWyk6eswf0oZmAyGW1IQCtam5cMY7WZW",
+    "timings": {
+      "cache_n": 55,
+      "prompt_n": 67,
+      "prompt_ms": 3451.992,
+      "prompt_per_token_ms": 51.52226865671642,
+      "prompt_per_second": 19.409083219196337,
+      "predicted_n": 37,
+      "predicted_ms": 36907.982,
+      "predicted_per_token_ms": 1025.2217222222223,
+      "predicted_per_second": 0.9753987633352589
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation: 96 - 3*17 = 96 - 51 = 45 jobs remain.\"}",
+  "latency_s": 40.435589077998884,
+  "successful_attempt_latency_s": 40.43558761199529,
+  "attempts": 1,
+  "cache_hit": false
+}

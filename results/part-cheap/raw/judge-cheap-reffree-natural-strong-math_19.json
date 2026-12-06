@@ -1,0 +1,66 @@
+{
+  "key": "4d7fb0b384ae2a7536946931ec87bba7ad9ab7ed921e8ec1cd7cbab32c78924a",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A tool license costs 180 credits annually or 19 credits per month. A team needs 8 licenses for exactly 9 months. Annual licenses cannot be prorated. What is the minimum total cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"We are given two pricing options for a tool license:\\n\\n- **Annual license**: 180 credits per year (i.e., 180 credits for 12 months)\\n- **Monthly license**: 19 credits per month\\n\\nA team needs **8 licenses for exactly 9 months**.\\n\\nAnnual licenses **cannot be prorated**, meaning if you buy an annual license, you get it for the full year (12 months), and you can't use only 9 months of it at a discount.\\n\\nWe are to find the **minimum total cost** for 8 licenses over 9 months.\\n\\n---\\n\\n### Option 1: Buy all licenses on a monthly basis\\n\\nEach license costs 19 credits per month.\\n\\nFor 8 licenses × 9 months = 72 license-months.\\n\\nTotal cost = 8 × 9 × 19 = 72 × 19\\n\\nCalculate:\\n\\n72 × 19 = 72 × (20 - 1) = 1440 - 72 = **1368**\\n\\nSo, monthly pricing: **1368 credits**\\n\\n---\\n\\n### Option 2: Buy annual licenses (180 credits per year)\\n\\nEach annual license covers 12 months, but we only need 9 months.\\n\\nBut the problem says: **Annual licenses cannot be prorated**.\\n\\nSo, if we buy an annual license, we must pay the full 180 credits, and it covers 12 months — which is more than needed.\\n\\nBut we only need 9 months of usage.\\n\\nSo, for each annual license, we get 12 months of coverage, but we pay 180 credits.\\n\\nWe need 8 licenses for 9 months.\\n\\nSo, can we buy some annual licenses and some monthly?\\n\\nLet’s consider buying **some annual licenses** and **some monthly licenses** to minimize cost.\\n\\nLet’s suppose we buy\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The minimum total cost is 1368 credits.\"}"
+        }
+      }
+    ],
+    "created": 1794250893,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 580,
+      "total_tokens": 602,
+      "prompt_tokens_details": {
+        "cached_tokens": 122
+      }
+    },
+    "id": "chatcmpl-7EbMyHC3usLisRyJ5DouqSiewGz5kfV1",
+    "timings": {
+      "cache_n": 122,
+      "prompt_n": 458,
+      "prompt_ms": 2097.126,
+      "prompt_per_token_ms": 4.578877729257642,
+      "prompt_per_second": 218.3941260563266,
+      "predicted_n": 22,
+      "predicted_ms": 867.071,
+      "predicted_per_token_ms": 41.28909523809524,
+      "predicted_per_second": 24.219469916535093
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The minimum total cost is 1368 credits.\"}",
+  "latency_s": 2.968714304995956,
+  "successful_attempt_latency_s": 2.9687124699994456,
+  "attempts": 1,
+  "cache_hit": false
+}

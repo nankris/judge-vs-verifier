@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "ca48b0c6e685d7f197e1d37a47ed4268430bb928a66dedf58ddf1ea649e6814f",
+  "latency_s": 3.3754051229989273,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates remaining modules and weeks needed with updated developer count.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A project has 6 developers who finish 3 equal-sized modules per developer per week. After 2 weeks, 2 developers leave. The project requires 84 modules in total. How many additional weeks are needed at the unchanged per-developer rate?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 2.00\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates remaining modules and weeks needed with updated developer count.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251260,
+    "id": "chatcmpl-O1PLfj9i7enM1wecpikmqL6B0VtlgAGF",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 2450.655,
+      "predicted_n": 23,
+      "predicted_per_second": 8.977191811984959,
+      "predicted_per_token_ms": 111.3934090909091,
+      "prompt_ms": 883.984,
+      "prompt_n": 87,
+      "prompt_per_second": 98.41807091531068,
+      "prompt_per_token_ms": 10.160735632183908
+    },
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 142,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 165
+    }
+  },
+  "successful_attempt_latency_s": 3.3754032340002595
+}

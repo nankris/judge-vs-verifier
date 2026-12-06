@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "6f9c459ee8f584043d05d81f9e9b36163e884c004cf156ca01c10ca024b50ca6",
+  "latency_s": 1.3140763080009492,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task. The calculation is correct and the final answer is a number in decimal format.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A subscription costs 240 credits before a 15% discount. What is the discounted cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"The original cost is 240 credits, and there is a 15% discount.\\n\\nFirst, calculate the discount amount:\\n\\n15% of 240 = 0.15 × 240 = 36\\n\\nNow subtract the discount from the original price:\\n\\n240 - 36 = 204\\n\\nAnswer: 204\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer fully satisfies the task. The calculation is correct and the final answer is a number in decimal format.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250584,
+    "id": "chatcmpl-Xodrf7vfdIlD5yApzOQJlUZTOHNlmzUH",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 99,
+      "predicted_ms": 923.295,
+      "predicted_n": 32,
+      "predicted_per_second": 33.57540114481287,
+      "predicted_per_token_ms": 29.783709677419353,
+      "prompt_ms": 386.782,
+      "prompt_n": 97,
+      "prompt_per_second": 250.78726517780044,
+      "prompt_per_token_ms": 3.987443298969072
+    },
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 196,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      },
+      "total_tokens": 228
+    }
+  },
+  "successful_attempt_latency_s": 1.3140747190045658
+}

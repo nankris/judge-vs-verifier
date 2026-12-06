@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "dc3a7160e7a3eb0e69d7d3334a4ffc02c3d1e2619359da61f3f39b699631d485",
+  "latency_s": 4.49261720800132,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; exactly 3 bullets; title and format meet constraints.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the ai classroom update desk. Use the supplied fictional facts.\\nFictional news items:\\nAtlas launched a tutor pilot in 9 classrooms.\\nBeacon released teacher controls for hints.\\nCedar published an evaluation rubric.\\nDelta proposed student retention for 30 days; exclude this proposal.\\nElm announced a campus concert.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 3 bullets; each at most 8 whitespace-separated words.\\nTitle at most 34 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Atlas, 9, Beacon, Cedar.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Delta, 30, Elm.\\nBullet order: bullet 1 must mention Atlas; bullet 2 must mention Beacon; bullet 3 must mention Cedar.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"AI classroom update\\\", \\\"bullets\\\": [\\\"Atlas piloted tutors in 9 classrooms. context context\\\", \\\"Beacon added teacher hint controls.\\\", \\\"Cedar published an evaluation rubric.\\\"]}\", \"reference\": \"{\\\"title\\\": \\\"AI classroom update\\\", \\\"bullets\\\": [\\\"Atlas piloted tutors in 9 classrooms.\\\", \\\"Beacon added teacher hint controls.\\\", \\\"Cedar published an evaluation rubric.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"All required terms included; correct order; no forbidden terms; exactly 3 bullets; title and format meet constraints.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253774,
+    "id": "chatcmpl-4IQzPmq5Ux18JAoBeLhmChAhTccMAt2h",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 316,
+      "predicted_ms": 3409.811,
+      "predicted_n": 33,
+      "predicted_per_second": 9.384684371069246,
+      "predicted_per_token_ms": 106.55659375,
+      "prompt_ms": 1000.785,
+      "prompt_n": 73,
+      "prompt_per_second": 72.94273994913993,
+      "prompt_per_token_ms": 13.709383561643834
+    },
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 389,
+      "prompt_tokens_details": {
+        "cached_tokens": 316
+      },
+      "total_tokens": 422
+    }
+  },
+  "successful_attempt_latency_s": 4.492611396002758
+}

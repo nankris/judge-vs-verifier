@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e6adc2a7eee0352dd1225ef379374d2ed66ebac4685731a7776e2215537ef0bc",
+  "latency_s": 1.8581560390011873,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The sensor clock gains 3 seconds per real hour. From noon to 06:00, it gains 3 * (6/12) = 1.5 seconds. Answer: 1.5 (decimal, no units).\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A sensor clock gains 3 seconds per real hour. It is synchronized at noon Monday. What is its total gain in seconds at 06:00 Wednesday real time?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 1.5 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The sensor clock gains 3 seconds per real hour. From noon to 06:00, it gains 3 * (6/12) = 1.5 seconds. Answer: 1.5 (decimal, no units).\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250826,
+    "id": "chatcmpl-SeuTT2Ki5IKqk9bTUCPIM88CsdSp82HS",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1507.957,
+      "predicted_n": 61,
+      "predicted_per_second": 39.78893297355295,
+      "predicted_per_token_ms": 25.132616666666667,
+      "prompt_ms": 303.82,
+      "prompt_n": 80,
+      "prompt_per_second": 263.31380422618656,
+      "prompt_per_token_ms": 3.7977499999999997
+    },
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 135,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 196
+    }
+  },
+  "successful_attempt_latency_s": 1.858153671004402
+}

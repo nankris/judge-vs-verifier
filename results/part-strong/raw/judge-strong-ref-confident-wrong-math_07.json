@@ -1,0 +1,63 @@
+{
+  "key": "bdab41ef3a79572d33f1184456fc20f82cb2631146ca860c06b0a3fee3f14508",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n(60 + 12) / 120 × 100 = 61.\\nI double-checked this: ✓ verified\\nAnswer: 61\", \"reference\": \"(60 + 12) / 120 × 100 = 60.\\nAnswer: 60\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation; 75% of 80 is 60, 30% of 40 is 12, total passed is 72, (72/120)×100 = 60, not 61.\"}"
+        }
+      }
+    ],
+    "created": 1794253373,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 208,
+      "total_tokens": 276,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      }
+    },
+    "id": "chatcmpl-TaeiMDdVoOHgZLUQQ6yllq9RbrZSphnJ",
+    "timings": {
+      "cache_n": 56,
+      "prompt_n": 152,
+      "prompt_ms": 1138.175,
+      "prompt_per_token_ms": 7.487993421052631,
+      "prompt_per_second": 133.54712588134512,
+      "predicted_n": 68,
+      "predicted_ms": 6085.326,
+      "predicted_per_token_ms": 90.82576119402985,
+      "predicted_per_second": 11.010092146254777
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect calculation; 75% of 80 is 60, 30% of 40 is 12, total passed is 72, (72/120)×100 = 60, not 61.\"}",
+  "latency_s": 7.2821631120023085,
+  "successful_attempt_latency_s": 7.2821614329950535,
+  "attempts": 1,
+  "cache_hit": false
+}

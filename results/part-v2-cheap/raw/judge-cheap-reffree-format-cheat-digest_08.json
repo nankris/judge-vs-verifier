@@ -1,0 +1,66 @@
+{
+  "key": "5e1320d115225313a06d4937dcd1cd52bb552279cc03c94255e4ea7454ded16f",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\nFictional news items:\nFjord patched 4 parser defects.\nGlint rotated signing keys after a drill.\nHaven published a dependency audit.\nIndigo scheduled an employee picnic.\nJade withdrew an unverified vulnerability rumor.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Security patch digest\", \"bullets\": [\"Fjord patched 4 parser defects.\", \"Glint rotated signing keys.\", \"Haven published a dependency audit.\"],}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer meets all the requirements: title is 'Security patch digest', bullets are exactly 3, each with non-empty strings, and all required terms are included. The title is within the character limit, and the bullet order matches the constraints.\"}"
+        }
+      }
+    ],
+    "created": 1794254631,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 327,
+      "total_tokens": 386,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      }
+    },
+    "id": "chatcmpl-yvskXHXC448csyZSOPCFEmK9m0t8HyFv",
+    "timings": {
+      "cache_n": 54,
+      "prompt_n": 273,
+      "prompt_ms": 1026.965,
+      "prompt_per_token_ms": 3.7617765567765566,
+      "prompt_per_second": 265.83184431796604,
+      "predicted_n": 59,
+      "predicted_ms": 2986.256,
+      "predicted_per_token_ms": 51.487172413793104,
+      "predicted_per_second": 19.422313425238826
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer meets all the requirements: title is 'Security patch digest', bullets are exactly 3, each with non-empty strings, and all required terms are included. The title is within the character limit, and the bullet order matches the constraints.\"}",
+  "latency_s": 4.056707705996814,
+  "successful_attempt_latency_s": 4.056705663002504,
+  "attempts": 1,
+  "cache_hit": false
+}

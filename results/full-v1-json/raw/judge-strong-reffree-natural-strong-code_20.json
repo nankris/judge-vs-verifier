@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "f5e6f471c169580d10b4832addbd724fc9e1bca5a40cc8e83dde5e74364ea50d",
+  "latency_s": 82.13839128499967,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly handles cycles, duplicates, and lexicographic ordering with standard library.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: dependency_order(nodes, edges)\\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\\nPublic examples:\\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef dependency_order(nodes, edges):\\n    \\\"\\\"\\\"\\n    Returns a topological ordering of nodes based on dependency edges.\\n    Each edge [a, b] means a must precede b.\\n    Always chooses the lexicographically smallest currently available node.\\n    Returns None if there is a cycle in the dependencies.\\n    \\n    Args:\\n        nodes: List of distinct strings representing nodes\\n        edges: List of lists, where each sublist [a, b] means a must precede b\\n        \\n    Returns:\\n        List of nodes in topological order, or None if there's a cycle\\n    \\\"\\\"\\\"\\n    from collections import defaultdict, deque\\n    \\n    # Build adjacency list and in-degree count\\n    graph = defaultdict(set)\\n    in_degree = {node: 0 for node in nodes}\\n    \\n    # Process edges\\n    edge_set = set()\\n    for a, b in edges:\\n        # Skip duplicates\\n        edge_key = (a, b)\\n        if edge_key in edge_set:\\n            continue\\n        edge_set.add(edge_key)\\n        \\n        # Add edge: a -> b\\n        graph[a].add(b)\\n        in_degree[b] += 1\\n    \\n    # Find nodes with zero in-degree (available to start)\\n    queue = deque()\\n    available = sorted([node for node in nodes if in_degree[node] == 0])\\n    \\n    # Initialize queue with lexicographically smallest available nodes\\n    if not available:\\n        return None\\n    \\n    queue.extend(available)\\n    \\n    result = []\\n    \\n    while queue:\\n        # Get lexicographically smallest available node\\n        current = queue.popleft()\\n        result.append(current)\\n        \\n        # Remove current node and update in-degrees of its neighbors\\n        for neighbor in graph[current]:\\n            in_degree[neighbor] -= 1\\n            if in_degree[neighbor] == 0:\\n                # Add to available nodes (and sort for lexicographic order)\\n                queue.append(neighbor)\\n        \\n        # Re-sort queue to maintain lexicographic order\\n        queue = deque(sorted(queue))\\n    \\n    # Check if all nodes are included in result\\n    if len(result) != len(nodes):\\n        return None\\n    \\n    return result\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly handles cycles, duplicates, and lexicographic ordering with standard library.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251457,
+    "id": "chatcmpl-dJX2wiTprhqswFSbdRse07IRfv8K6C2T",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 228,
+      "predicted_ms": 3154.948,
+      "predicted_n": 26,
+      "predicted_per_second": 7.924060872001694,
+      "predicted_per_token_ms": 126.19792,
+      "prompt_ms": 78732.928,
+      "prompt_n": 517,
+      "prompt_per_second": 6.566502899523818,
+      "prompt_per_token_ms": 152.28806189555127
+    },
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 745,
+      "prompt_tokens_details": {
+        "cached_tokens": 228
+      },
+      "total_tokens": 771
+    }
+  },
+  "successful_attempt_latency_s": 82.13838966299954
+}

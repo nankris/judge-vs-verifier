@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "0d5803b4848e88b05d7a76209b35cd2e81369719a184334f62d247f572c7b7a9",
+  "latency_s": 2.1442316570028197,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer meets all the requirements: title is non-empty, bullets are non-empty, each bullet is at most 9 words, title is within 32 characters, and all required terms are included.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\\nFictional news items:\\nRill replicated an audio study across 5 microphones.\\nSable shared reproducibility scripts.\\nTern opened registration for a research seminar.\\nUmber released a decorative keyboard.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 9 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Research bulletin\\\", \\\"bullets\\\": [\\\"Rill tested 5 microphones.\\\", \\\"Sable shared reproducibility scripts.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer meets all the requirements: title is non-empty, bullets are non-empty, each bullet is at most 9 words, title is within 32 characters, and all required terms are included.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251063,
+    "id": "chatcmpl-zsEyA6LZY91xLAZpP2tsWtGGs9C4LkIz",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 278,
+      "predicted_ms": 2055.873,
+      "predicted_n": 51,
+      "predicted_per_second": 24.32056843978203,
+      "predicted_per_token_ms": 41.11746,
+      "prompt_ms": 82.453,
+      "prompt_n": 12,
+      "prompt_per_second": 145.53745770317636,
+      "prompt_per_token_ms": 6.871083333333334
+    },
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 278
+      },
+      "total_tokens": 341
+    }
+  },
+  "successful_attempt_latency_s": 2.144232683000155
+}

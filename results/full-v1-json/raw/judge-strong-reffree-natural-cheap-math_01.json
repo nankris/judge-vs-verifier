@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "4649f5712afc6ffb1b7de001174f6b4ff30134cf2bb7510c1bb812cb4d65bf88",
+  "latency_s": 9.97185030500259,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates total cost and formats answer as required.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A lab buys 7 sensor packs at 18 credits each and pays a single 11-credit delivery fee. What is the total cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 7 * 18 + 11 = 126 + 11 = 137.00 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates total cost and formats answer as required.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250571,
+    "id": "chatcmpl-5ZS2s2njFAiem6PV0tD5tz43kFhWGWJj",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 3,
+      "predicted_ms": 1942.343,
+      "predicted_n": 21,
+      "predicted_per_second": 10.296842524724006,
+      "predicted_per_token_ms": 97.11715000000001,
+      "prompt_ms": 7983.043,
+      "prompt_n": 146,
+      "prompt_per_second": 18.28876532420031,
+      "prompt_per_token_ms": 54.67837671232876
+    },
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 149,
+      "prompt_tokens_details": {
+        "cached_tokens": 3
+      },
+      "total_tokens": 170
+    }
+  },
+  "successful_attempt_latency_s": 9.971849216002738
+}

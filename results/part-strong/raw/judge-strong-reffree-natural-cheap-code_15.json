@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "7381e369c8f60b868c1527c8f040df8510574c9e755b146dc3ca30d64e483920",
+  "latency_s": 9.392217045002326,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect handling of k <= 0 and logic error in result condition\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: stable_top(values, k)\\nDocstring: Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values. If k <= 0 return [].\\nPublic examples:\\nstable_top(*[[3, 1, 3, 2, 1, 3], 2]) == [3, 1]\\nstable_top(*[[9, 8, 7], 2]) == [9, 8]\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef stable_top(values, k):\\n    \\\"\\\"\\\"Return at most k distinct integers ranked by descending frequency, breaking frequency ties by first appearance in values.\\n\\n    Args:\\n        values: List of integers.\\n        k: Integer, 0 <= k <= len(values).\\n\\n    Returns:\\n        List of integers: at most k distinct integers, ranked by descending frequency, breaking ties by first appearance.\\n        Returns an empty list if k <= 0.\\n\\n    Examples:\\n        stable_top(*[[3, 1, 3, 2, 1, 3], 2) == [3, 1]\\n        stable_top(*[[9, 8, 7], 2]) == [9, 8]\\n    \\\"\\\"\\\"\\n    from collections import Counter\\n\\n    # Count frequency of each integer\\n    freq = Counter(values)\\n\\n    # Sort by frequency descending, then by first occurrence\\n    sorted_values = sorted(freq.items(), key=lambda x: (-x[1], x[0]))\\n\\n    # Return at most k distinct integers\\n    result = []\\n    for i in range(k):\\n        result.append(sorted_values[i][0])\\n\\n    return result if k <= len(values) else []\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect handling of k <= 0 and logic error in result condition\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794251178,
+    "id": "chatcmpl-8VegkZaZQVXdR5rswblx5pedTpIsS7jr",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 5550.941,
+      "predicted_n": 23,
+      "predicted_per_second": 3.9632919895923955,
+      "predicted_per_token_ms": 252.3155,
+      "prompt_ms": 3762.397,
+      "prompt_n": 419,
+      "prompt_per_second": 111.36517491375842,
+      "prompt_per_token_ms": 8.979467780429594
+    },
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 474,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 497
+    }
+  },
+  "successful_attempt_latency_s": 9.392214592000528
+}

@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "2f1c6cbb3235d5dda380394f1bca50a0c8c7768f9a96162aa31f32b92eec998b",
+  "latency_s": 2.3020996659979573,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The project requires 84 modules. With 6 developers, each working 3 modules per week, 2 weeks would produce 6*3*2=36 modules. 84-36=48 modules remain. 48/2=24 weeks needed. Answer: 2.00\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A project has 6 developers who finish 3 equal-sized modules per developer per week. After 2 weeks, 2 developers leave. The project requires 84 modules in total. How many additional weeks are needed at the unchanged per-developer rate?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 2.00\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The project requires 84 modules. With 6 developers, each working 3 modules per week, 2 weeks would produce 6*3*2=36 modules. 84-36=48 modules remain. 48/2=24 weeks needed. Answer: 2.00\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250814,
+    "id": "chatcmpl-TQLTHrKOJMip0gaqTgswY1bXcwcuNs3y",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1959.481,
+      "predicted_n": 77,
+      "predicted_per_second": 38.78578052045414,
+      "predicted_per_token_ms": 25.782644736842105,
+      "prompt_ms": 301.333,
+      "prompt_n": 91,
+      "prompt_per_second": 301.9914845038545,
+      "prompt_per_token_ms": 3.3113516483516485
+    },
+    "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 146,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 223
+    }
+  },
+  "successful_attempt_latency_s": 2.3020986819974496
+}

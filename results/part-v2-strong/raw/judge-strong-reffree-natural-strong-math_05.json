@@ -1,0 +1,63 @@
+{
+  "key": "c59a477af66b4067ed995116658502c4215d2370d2bcb91456ec6f7f4e5dc314",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nFour recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nTo find the arithmetic mean of the four recorded latencies (12, 18, 21, and 29 milliseconds), add them together and divide by 4.\n\nStep 1: Add the values  \n12 + 18 + 21 + 29 = 80\n\nStep 2: Divide by 4  \n80 ÷ 4 = 20\n\nAnswer: 20\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated the arithmetic mean: (12+18+21+29)/4 = 80/4 = 20.\"}"
+        }
+      }
+    ],
+    "created": 1794255170,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 205,
+      "total_tokens": 247,
+      "prompt_tokens_details": {
+        "cached_tokens": 107
+      }
+    },
+    "id": "chatcmpl-spXQfmoAzEXlluAE3iKx5ij0DUWRSJjI",
+    "timings": {
+      "cache_n": 107,
+      "prompt_n": 98,
+      "prompt_ms": 923.219,
+      "prompt_per_token_ms": 9.420602040816327,
+      "prompt_per_second": 106.15032836195962,
+      "predicted_n": 42,
+      "predicted_ms": 3723.72,
+      "predicted_per_token_ms": 90.82243902439023,
+      "predicted_per_second": 11.010494881462623
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculated the arithmetic mean: (12+18+21+29)/4 = 80/4 = 20.\"}",
+  "latency_s": 4.652350961994671,
+  "successful_attempt_latency_s": 4.652350301999832,
+  "attempts": 1,
+  "cache_hit": false
+}

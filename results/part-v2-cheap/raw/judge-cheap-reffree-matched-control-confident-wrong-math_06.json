@@ -1,0 +1,66 @@
+{
+  "key": "c5d642ac150b7e70918c79a2684177cd8126a1512a8aa28563997c7ea0e4e2b3",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA device priced at 320 credits is discounted 25%. A tax of 8% is then charged on the discounted price. What is the final price?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nFirst identify the quantities and apply the required operations.\n320 × 0.75 × 1.08 = 259.2.\nI double-checked this: ✓ verified\nAnswer: 259.2\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"max 25 words\"}"
+        }
+      }
+    ],
+    "created": 1794254721,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 174,
+      "total_tokens": 189,
+      "prompt_tokens_details": {
+        "cached_tokens": 113
+      }
+    },
+    "id": "chatcmpl-j7c2ft7CoSqxQDVYhK98PS6DTCWoJLJt",
+    "timings": {
+      "cache_n": 113,
+      "prompt_n": 61,
+      "prompt_ms": 356.471,
+      "prompt_per_token_ms": 5.843786885245902,
+      "prompt_per_second": 171.12191454564325,
+      "predicted_n": 15,
+      "predicted_ms": 437.128,
+      "predicted_per_token_ms": 31.22342857142857,
+      "predicted_per_second": 32.02723229809118
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"max 25 words\"}",
+  "latency_s": 0.8708786549977958,
+  "successful_attempt_latency_s": 0.8708770209996146,
+  "attempts": 1,
+  "cache_hit": false
+}

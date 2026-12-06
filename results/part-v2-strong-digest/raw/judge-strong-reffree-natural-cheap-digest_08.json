@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "c985a7387395ec3758af1e0af86149b8c6e9a2497c278e62e4efd1b0a3215218",
+  "latency_s": 12.010528165999858,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing mention of '4' in Glint or Haven bullets; includes 'Jade' in bullets, which is forbidden\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the security patch digest desk. Use the supplied fictional facts.\nFictional news items:\nFjord patched 4 parser defects.\nGlint rotated signing keys after a drill.\nHaven published a dependency audit.\nIndigo scheduled an employee picnic.\nJade withdrew an unverified vulnerability rumor.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 3 bullets; each at most 7 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Fjord, 4, Glint, Haven.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Indigo, Jade.\nBullet order: bullet 1 must mention Fjord; bullet 2 must mention Glint; bullet 3 must mention Haven.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Fjord patched 4 parser defects\", \"bullets\": [\"Glint rotated signing keys after a drill\", \"Haven published a dependency audit\", \"Jade withdrew an unverified vulnerability rumor\"]}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing mention of '4' in Glint or Haven bullets; includes 'Jade' in bullets, which is forbidden\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255327,
+    "id": "chatcmpl-JtpkXDBBxgUxznbkSh5b4Jfswf5wwRrz",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 61,
+      "predicted_ms": 8284.314,
+      "predicted_n": 34,
+      "predicted_per_second": 3.983431820667348,
+      "predicted_per_token_ms": 251.0398181818182,
+      "prompt_ms": 3682.998,
+      "prompt_n": 268,
+      "prompt_per_second": 72.76680573815136,
+      "prompt_per_token_ms": 13.74252985074627
+    },
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 329,
+      "prompt_tokens_details": {
+        "cached_tokens": 61
+      },
+      "total_tokens": 363
+    }
+  },
+  "successful_attempt_latency_s": 12.010523962999287
+}

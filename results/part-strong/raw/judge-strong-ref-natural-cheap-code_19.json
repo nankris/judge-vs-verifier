@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e99f7eefebb2f2cbc86af44b2992215f3b5893af6276fefe87b59c0d7ac2d9f3",
+  "latency_s": 9.533305938995909,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Reference solution correctly handles pairs with indices i < j and counts by index, while the answer overcounts by not enforcing i < j constraint.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: pair_count(values, target)\\nDocstring: Count pairs of distinct indices i < j with values[i] + values[j] == target. Count duplicate values by index, not just unique value pairs.\\nPublic examples:\\npair_count(*[[1, 2, 3, 4], 5]) == 2\\npair_count(*[[2, 2, 2], 4]) == 3\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\nfrom typing import List\\n\\ndef pair_count(values: List[int], target: int) -> int:\\n    \\\"\\\"\\\"\\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\\n    \\n    Args:\\n        values: List of integers.\\n        target: Target sum for pairs.\\n    \\n    Returns:\\n        The number of valid pairs.\\n    \\\"\\\"\\\"\\n    # Use a dictionary to count occurrences of each value\\n    value_counts = {}\\n    for num in values:\\n        value_counts[num] = value_counts.get(num, 0) + 1\\n    \\n    # Count pairs using the value counts\\n    count = 0\\n    for num in value_counts:\\n        if (target - num) in value_counts:\\n            count += value_counts[num] * value_counts[target - num]\\n    \\n    return count\\n```\", \"reference\": \"```python\\ndef pair_count(values, target):\\n    seen = {}; total = 0\\n    for x in values:\\n        total += seen.get(target-x,0)\\n        seen[x] = seen.get(x,0)+1\\n    return total\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Reference solution correctly handles pairs with indices i < j and counts by index, while the answer overcounts by not enforcing i < j constraint.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252987,
+    "id": "chatcmpl-Iw8YZy7z8xK7uu80SKA01YaCh7BVNs2w",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 4604.81,
+      "predicted_n": 38,
+      "predicted_per_second": 8.035076365800109,
+      "predicted_per_token_ms": 124.45432432432433,
+      "prompt_ms": 4815.988,
+      "prompt_n": 390,
+      "prompt_per_second": 80.98026822325969,
+      "prompt_per_token_ms": 12.34868717948718
+    },
+    "usage": {
+      "completion_tokens": 38,
+      "prompt_tokens": 445,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 483
+    }
+  },
+  "successful_attempt_latency_s": 9.533305349003058
+}

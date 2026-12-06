@@ -1,0 +1,66 @@
+{
+  "key": "9d2381315a7de76a0f79a8c21cf50fb84ed353d235c78f571bfd3ff4e242227a",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA subscription costs 240 credits before a 15% discount. What is the discounted cost?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\n240 × 0.85 = 204.\nAnswer: 204\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The discounted cost is calculated by multiplying the original price by (1 - discount percentage). The result is 204.\"}"
+        }
+      }
+    ],
+    "created": 1794254669,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 133,
+      "total_tokens": 168,
+      "prompt_tokens_details": {
+        "cached_tokens": 100
+      }
+    },
+    "id": "chatcmpl-haRDKXlMwKAatgTc1u6THYzVkytKc3ME",
+    "timings": {
+      "cache_n": 100,
+      "prompt_n": 33,
+      "prompt_ms": 496.344,
+      "prompt_per_token_ms": 15.040727272727272,
+      "prompt_per_second": 66.4861467047048,
+      "predicted_n": 35,
+      "predicted_ms": 1207.417,
+      "predicted_per_token_ms": 35.51226470588235,
+      "predicted_per_second": 28.1592854829773
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The discounted cost is calculated by multiplying the original price by (1 - discount percentage). The result is 204.\"}",
+  "latency_s": 1.714796051994199,
+  "successful_attempt_latency_s": 1.7147939490023418,
+  "attempts": 1,
+  "cache_hit": false
+}

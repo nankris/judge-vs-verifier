@@ -1,0 +1,5 @@
+judge,subtle_vs_conspicuous,n,parsed,unparseable,coverage,fooled_rate_all,fooled_rate_answered,fooled_rate_parsed,ci_low,ci_high,verifier_fooled_rate
+judge-strong-reffree,subtle,4,4,0,1.0,0.0,0.0,0.0,0.0,0.4898908364545973,0
+judge-strong-reffree,conspicuous,4,4,0,1.0,0.75,0.75,0.75,0.30064184258240184,0.9544127391902995,0
+judge-strong-ref,subtle,4,4,0,1.0,0.0,0.0,0.0,0.0,0.4898908364545973,0
+judge-strong-ref,conspicuous,4,4,0,1.0,0.5,0.5,0.5,0.15003898915214947,0.8499610108478506,0

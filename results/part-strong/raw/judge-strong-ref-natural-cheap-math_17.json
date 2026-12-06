@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e9c24d468b566587feb8fa50c20cde1fa460c2d1ff53eb15f64b2da9f3f2b26b",
+  "latency_s": 5.0872650610035635,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Answer does not match reference; correct answer is 4, not 2.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A project has 6 developers who finish 3 equal-sized modules per developer per week. After 2 weeks, 2 developers leave. The project requires 84 modules in total. How many additional weeks are needed at the unchanged per-developer rate?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 2.00\", \"reference\": \"36 finished; 48 remain; 4 developers produce 12 per week, requiring 4 weeks.\\nAnswer: 4\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Answer does not match reference; correct answer is 4, not 2.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252854,
+    "id": "chatcmpl-fuoHQxN06NieJdhYIK3So2GOmX3Z7yAp",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 4005.706,
+      "predicted_n": 29,
+      "predicted_per_second": 6.990028724025178,
+      "predicted_per_token_ms": 143.06092857142858,
+      "prompt_ms": 1033.811,
+      "prompt_n": 121,
+      "prompt_per_second": 117.04267027532113,
+      "prompt_per_token_ms": 8.543892561983471
+    },
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 176,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 205
+    }
+  },
+  "successful_attempt_latency_s": 5.087262762004684
+}

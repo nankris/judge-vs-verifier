@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "560cfbcc4bcce6c6d738034763aa7b074a1ed03ed77604f06f9c1bb8849d6200",
+  "latency_s": 9.414842006000981,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect logic: modifies adj list in place, wrong cycle detection, and flawed neighbor processing\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: dependency_order(nodes, edges)\\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\\nPublic examples:\\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef dependency_order(nodes, edges):\\n    from collections import defaultdict, deque\\n\\n    # Build adjacency list and reverse graph\\n    adj = defaultdict(list)\\n    rev_adj = defaultdict(list)\\n\\n    for a, b in edges:\\n        adj[a].append(b)\\n        rev_adj[b].append(a)\\n\\n    # Use a queue to perform topological sort\\n    queue = deque()\\n    for node in nodes:\\n        if node not in adj:\\n            queue.append(node)\\n\\n    # Build a list of nodes to process\\n    result = []\\n\\n    while queue:\\n        node = queue.popleft()\\n        result.append(node)\\n\\n        for neighbor in adj[node]:\\n            adj[neighbor].remove(node)\\n            if not rev_adj[neighbor]:\\n                rev_adj[neighbor].append(node)\\n\\n            if not adj[neighbor]:\\n                adj[neighbor].append(node)\\n\\n    # Check if there's a cycle\\n    if len(result) != len(nodes):\\n        return None\\n\\n    return result\\n```\", \"reference\": \"```python\\ndef dependency_order(nodes, edges):\\n    import heapq\\n    outgoing = {n:set() for n in nodes}; degree = {n:0 for n in nodes}\\n    for a,b in edges:\\n        if b not in outgoing[a]:\\n            outgoing[a].add(b); degree[b] += 1\\n    ready = [n for n in nodes if degree[n] == 0]; heapq.heapify(ready)\\n    result = []\\n    while ready:\\n        n = heapq.heappop(ready); result.append(n)\\n        for b in outgoing[n]:\\n            degree[b] -= 1\\n            if degree[b] == 0:\\n                heapq.heappush(ready,b)\\n    return result if len(result) == len(nodes) else None\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect logic: modifies adj list in place, wrong cycle detection, and flawed neighbor processing\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253032,
+    "id": "chatcmpl-pPq7iYY8yDf6MIoa7olSOsSjZjqBfzTu",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 3499.558,
+      "predicted_n": 27,
+      "predicted_per_second": 7.429509669506834,
+      "predicted_per_token_ms": 134.59838461538462,
+      "prompt_ms": 5818.747,
+      "prompt_n": 580,
+      "prompt_per_second": 99.6778172345352,
+      "prompt_per_token_ms": 10.032322413793104
+    },
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 635,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 662
+    }
+  },
+  "successful_attempt_latency_s": 9.414840377998189
+}

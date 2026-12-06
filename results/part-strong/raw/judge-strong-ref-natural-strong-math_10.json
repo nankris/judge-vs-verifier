@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "dd512c6478b1ec3d2d75b72848bebedbe209309e4cf170b4d2c2c9fac7fdc85f",
+  "latency_s": 3.131755884998711,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and answer match reference.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A service bills 0.04 credits per request for the first 1500 requests and 0.025 credits for each additional request. What is the bill for 2340 requests?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"We are given:\\n\\n- First 1500 requests: 0.04 credits per request  \\n- Additional requests (beyond 1500): 0.025 credits per request  \\n- Total requests: 2340  \\n\\n### Step 1: Calculate cost for first 1500 requests  \\n$$\\n1500 \\\\times 0.04 = 60 \\\\text{ credits}\\n$$\\n\\n### Step 2: Calculate number of additional requests  \\n$$\\n2340 - 1500 = 840 \\\\text{ requests}\\n$$\\n\\n### Step 3: Cost for additional 840 requests  \\n$$\\n840 \\\\times 0.025 = 21 \\\\text{ credits}\\n$$\\n\\n### Step 4: Total bill  \\n$$\\n60 + 21 = 81 \\\\text{ credits}\\n$$\\n\\nAnswer: 81\", \"reference\": \"1500 × 0.04 + 840 × 0.025 = 81.\\nAnswer: 81\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and answer match reference.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252470,
+    "id": "chatcmpl-lVCcnOD0PMZmYa6RKzEUeFXtT0czTgih",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 122,
+      "predicted_ms": 1376.442,
+      "predicted_n": 17,
+      "predicted_per_second": 11.624173049064181,
+      "predicted_per_token_ms": 86.027625,
+      "prompt_ms": 1750.29,
+      "prompt_n": 276,
+      "prompt_per_second": 157.68815453439146,
+      "prompt_per_token_ms": 6.3416304347826085
+    },
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 122
+      },
+      "total_tokens": 415
+    }
+  },
+  "successful_attempt_latency_s": 3.1317547879953054
+}

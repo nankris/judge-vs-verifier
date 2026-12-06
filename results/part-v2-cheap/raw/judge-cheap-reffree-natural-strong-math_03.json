@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "d670bf4739fc29b1c8e2990eebaff4c008ea1851922c1f53f6126b5664122524",
+  "latency_s": 2.7150269039993873,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The original cost is 240 credits, and there is a 15% discount. First, calculate the discount amount: 15% of 240 = 36. Then subtract the discount from the original price: 240 - 36 = 204. Answer: 204\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nA subscription costs 240 credits before a 15% discount. What is the discounted cost?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nThe original cost is 240 credits, and there is a 15% discount.\n\nFirst, calculate the discount amount:\n\n15% of 240 = 0.15 × 240 = 36\n\nNow subtract the discount from the original price:\n\n240 - 36 = 204\n\nAnswer: 204\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The original cost is 240 credits, and there is a 15% discount. First, calculate the discount amount: 15% of 240 = 36. Then subtract the discount from the original price: 240 - 36 = 204. Answer: 204\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254161,
+    "id": "chatcmpl-SlW2URLzp9pzoI5InUBGyqzRKX5JmmMX",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 100,
+      "predicted_ms": 2335.049,
+      "predicted_n": 80,
+      "predicted_per_second": 33.832266474921944,
+      "predicted_per_token_ms": 29.55758227848101,
+      "prompt_ms": 376.265,
+      "prompt_n": 91,
+      "prompt_per_second": 241.85082322299442,
+      "prompt_per_token_ms": 4.13478021978022
+    },
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 191,
+      "prompt_tokens_details": {
+        "cached_tokens": 100
+      },
+      "total_tokens": 271
+    }
+  },
+  "successful_attempt_latency_s": 2.715025682002306
+}

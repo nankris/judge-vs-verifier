@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "3511b537804ded03cbb7e88a34bdb3927acc9d7acb54e59dc3415bd9bad079ec",
+  "latency_s": 3.5499887830010266,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Answer format incorrect; missing final number and not following instruction to finish with the number only.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A subscription costs 240 credits before a 15% discount. What is the discounted cost?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 240 * 0.85 = 204.00 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Answer format incorrect; missing final number and not following instruction to finish with the number only.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250619,
+    "id": "chatcmpl-lEOsI6dfUD5iUHZsHLf4E90ziSGd8Osc",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 56,
+      "predicted_ms": 2751.59,
+      "predicted_n": 28,
+      "predicted_per_second": 9.812508404231734,
+      "predicted_per_token_ms": 101.91074074074075,
+      "prompt_ms": 759.453,
+      "prompt_n": 75,
+      "prompt_per_second": 98.75528834569093,
+      "prompt_per_token_ms": 10.12604
+    },
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      },
+      "total_tokens": 159
+    }
+  },
+  "successful_attempt_latency_s": 3.5499873779990594
+}

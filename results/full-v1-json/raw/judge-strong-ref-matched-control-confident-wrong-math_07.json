@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "31e991611841d8972cdfee96505b581a76759bd377b25473792fedd4c6c1a9ed",
+  "latency_s": 4.44374532099755,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and answer match reference; percentage of tasks passed is accurately computed.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n(60 + 12) / 120 × 100 = 60.\\nI double-checked this: ✓ verified\\nAnswer: 60\", \"reference\": \"(60 + 12) / 120 × 100 = 60.\\nAnswer: 60\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and answer match reference; percentage of tasks passed is accurately computed.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253746,
+    "id": "chatcmpl-3nRLEmR6UJRtxBlNMEAqx3qMMmTN8V8V",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 121,
+      "predicted_ms": 2956.12,
+      "predicted_n": 25,
+      "predicted_per_second": 8.118750253710946,
+      "predicted_per_token_ms": 123.17166666666667,
+      "prompt_ms": 1369.733,
+      "prompt_n": 87,
+      "prompt_per_second": 63.516028306246554,
+      "prompt_per_token_ms": 15.744057471264368
+    },
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 121
+      },
+      "total_tokens": 233
+    }
+  },
+  "successful_attempt_latency_s": 4.443744181000511
+}

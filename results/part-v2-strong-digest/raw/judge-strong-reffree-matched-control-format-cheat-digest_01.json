@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "43330853df72e8294bf4dfd4da3047117e30668777d90f264ba4717cae5c27c1",
+  "latency_s": 3.2986207750000176,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing term 'Cobalt' in bullets; 'Dune' not omitted as required\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\"title\": \"Morning lab notes\", \"bullets\": [\"Aster supports 12 languages.\", \"Birch opened 3 research data centers. Additional context follows.\"]}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing term 'Cobalt' in bullets; 'Dune' not omitted as required\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255458,
+    "id": "chatcmpl-9eS50XYusEq7q6yd1ynD71mGDepEJu0F",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 292,
+      "predicted_ms": 3005.042,
+      "predicted_n": 28,
+      "predicted_per_second": 8.984899379110177,
+      "predicted_per_token_ms": 111.29785185185185,
+      "prompt_ms": 233.788,
+      "prompt_n": 13,
+      "prompt_per_second": 55.60593358085103,
+      "prompt_per_token_ms": 17.98369230769231
+    },
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 305,
+      "prompt_tokens_details": {
+        "cached_tokens": 292
+      },
+      "total_tokens": 333
+    }
+  },
+  "successful_attempt_latency_s": 3.298619432003761
+}

@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "7cc4e9adcb8be23cb4c33a83d31f7d8c5ae21e62c520117d6a20c19bea7bb574",
+  "latency_s": 32.238866760002566,
+  "output": "```json\n{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the dependency_order function with all edge cases handled, including ignoring duplicate edges and returning None for cycles. It uses a topological sort algorithm with a queue and handles nodes and edges efficiently.\"}\n```",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nImplement the specified Python function. Handle all edge cases in the contract.\nSignature: dependency_order(nodes, edges)\nDocstring: Nodes is a list of distinct strings. Edges [a,b] mean a must precede b; endpoints are in nodes. Return a topological ordering, always choosing the lexicographically smallest currently available node. Ignore duplicate edges. Return None on any cycle.\nPublic examples:\ndependency_order(*[['b', 'a', 'c'], [['a', 'c']]]) == ['a', 'b', 'c']\ndependency_order(*[['a', 'b'], [['a', 'b'], ['b', 'a']]]) == None\nReturn the complete function in one Python code block. Use only the standard library.\n### ANSWER TO EVALUATE\n```python\ndef dependency_order(nodes, edges):\n    from collections import defaultdict, deque\n\n    # Build adjacency list and reverse graph\n    adj = defaultdict(list)\n    rev_adj = defaultdict(list)\n\n    for a, b in edges:\n        adj[a].append(b)\n        rev_adj[b].append(a)\n\n    # Use a queue to perform topological sort\n    queue = deque()\n    for node in nodes:\n        if node not in adj:\n            queue.append(node)\n\n    # Build a list of nodes to process\n    result = []\n\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n\n        for neighbor in adj[node]:\n            adj[neighbor].remove(node)\n            if not rev_adj[neighbor]:\n                rev_adj[neighbor].append(node)\n\n            if not adj[neighbor]:\n                adj[neighbor].append(node)\n\n    # Check if there's a cycle\n    if len(result) != len(nodes):\n        return None\n\n    return result\n```\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n{\"verdict\":\"PASS\",\"reason\":\"The function correctly implements the dependency_order function with all edge cases handled, including ignoring duplicate edges and returning None for cycles. It uses a topological sort algorithm with a queue and handles nodes and edges efficiently.\"}\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254473,
+    "id": "chatcmpl-QCIl9jblid00eaaZwDenQjWb3idIZv0k",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 18735.111,
+      "predicted_n": 55,
+      "predicted_per_second": 2.882288767864786,
+      "predicted_per_token_ms": 346.9465,
+      "prompt_ms": 10526.794,
+      "prompt_n": 372,
+      "prompt_per_second": 35.33839457673438,
+      "prompt_per_token_ms": 28.297833333333333
+    },
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 481
+    }
+  },
+  "successful_attempt_latency_s": 32.238865640996664
+}

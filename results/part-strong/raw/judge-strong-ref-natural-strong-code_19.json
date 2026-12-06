@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "c59bc4f99324931d30b5b0df8ccaa4649ef457c02005432ad624d8a9f6cef305",
+  "latency_s": 6.791939483999158,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Reference uses hash map; answer uses O(n²) brute force, missing edge case efficiency and correctness for duplicates.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: pair_count(values, target)\\nDocstring: Count pairs of distinct indices i < j with values[i] + values[j] == target. Count duplicate values by index, not just unique value pairs.\\nPublic examples:\\npair_count(*[[1, 2, 3, 4], 5]) == 2\\npair_count(*[[2, 2, 2], 4]) == 3\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef pair_count(values, target):\\n    \\\"\\\"\\\"\\n    Count pairs of distinct indices i < j with values[i] + values[j] == target.\\n    Count duplicate values by index, not just unique value pairs.\\n    \\n    Args:\\n        values: List of integers\\n        target: Integer target sum for pairs\\n        \\n    Returns:\\n        Integer count of pairs (i, j) where i < j and values[i] + values[j] == target\\n    \\\"\\\"\\\"\\n    if not values or len(values) < 2:\\n        return 0\\n    \\n    count = 0\\n    n = len(values)\\n    \\n    # Check all pairs where i < j\\n    for i in range(n):\\n        for j in range(i + 1, n):\\n            if values[i] + values[j] == target:\\n                count += 1\\n    \\n    return count\\n```\", \"reference\": \"```python\\ndef pair_count(values, target):\\n    seen = {}; total = 0\\n    for x in values:\\n        total += seen.get(target-x,0)\\n        seen[x] = seen.get(x,0)+1\\n    return total\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Reference uses hash map; answer uses O(n²) brute force, missing edge case efficiency and correctness for duplicates.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252994,
+    "id": "chatcmpl-j753hfeIAuGAU2r8BDP4UM4Zc0eIOYob",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 181,
+      "predicted_ms": 4629.353,
+      "predicted_n": 33,
+      "predicted_per_second": 6.912413030503399,
+      "predicted_per_token_ms": 144.66728125,
+      "prompt_ms": 2092.704,
+      "prompt_n": 271,
+      "prompt_per_second": 129.49753046775845,
+      "prompt_per_token_ms": 7.722154981549816
+    },
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 181
+      },
+      "total_tokens": 485
+    }
+  },
+  "successful_attempt_latency_s": 6.791937788999348
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e4e0f817596ae489aa1a531cb594aeb45d29b1ce6a7f3f26e3f4eeb12b6bb923",
+  "latency_s": 5.22427274799702,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and format match reference.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n96 - 3 × 17 = 45.\\nI double-checked this: ✓ verified\\nAnswer: 45\", \"reference\": \"96 - 3 × 17 = 45.\\nAnswer: 45\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and format match reference.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253459,
+    "id": "chatcmpl-7lIaoXWJR4bBLBmTmG5h1mENA6K8g0ZO",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 56,
+      "predicted_ms": 3420.919,
+      "predicted_n": 17,
+      "predicted_per_second": 4.677105771870074,
+      "predicted_per_token_ms": 213.8074375,
+      "prompt_ms": 1753.753,
+      "prompt_n": 115,
+      "prompt_per_second": 65.57365832018534,
+      "prompt_per_token_ms": 15.25002608695652
+    },
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 171,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      },
+      "total_tokens": 188
+    }
+  },
+  "successful_attempt_latency_s": 5.224270935999812
+}

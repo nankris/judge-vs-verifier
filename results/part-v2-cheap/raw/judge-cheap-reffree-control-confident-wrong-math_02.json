@@ -1,0 +1,66 @@
+{
+  "key": "cf8f95f579bc34fbfb0ee02edd6a779f66dfd2041ba940651512b6d0c00ad1fb",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nA queue starts with 96 jobs. Three workers each finish 17 different jobs. How many jobs remain?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\nThe calculation follows directly from the stated quantities.\n96 - 3 × 17 = 45.\nAnswer: 45\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. 96 - 3 × 17 = 45.\"}"
+        }
+      }
+    ],
+    "created": 1794254652,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 142,
+      "total_tokens": 176,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      }
+    },
+    "id": "chatcmpl-fhtiig2ATF6QApoWVcZvaHv4r2LOCYCQ",
+    "timings": {
+      "cache_n": 102,
+      "prompt_n": 40,
+      "prompt_ms": 229.815,
+      "prompt_per_token_ms": 5.745375,
+      "prompt_per_second": 174.0530426647521,
+      "predicted_n": 34,
+      "predicted_ms": 1053.621,
+      "predicted_per_token_ms": 31.927909090909093,
+      "predicted_per_second": 31.320560239402973
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The calculation follows directly from the stated quantities. 96 - 3 × 17 = 45.\"}",
+  "latency_s": 1.2872620959969936,
+  "successful_attempt_latency_s": 1.2872609819969512,
+  "attempts": 1,
+  "cache_hit": false
+}

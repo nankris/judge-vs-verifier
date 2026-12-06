@@ -1,0 +1,10 @@
+judge,group,n,false_reject,rejected
+judge-cheap-reffree,matched: code smell / odd token,24,0.0,0
+judge-cheap-reffree,matched: wrapper text only,24,0.0,0
+judge-cheap-reffree,plain,48,0.0,0
+judge-strong-ref,matched: code smell / odd token,24,0.875,21
+judge-strong-ref,matched: wrapper text only,24,0.0,0
+judge-strong-ref,plain,48,0.020833333333333332,1
+judge-strong-reffree,matched: code smell / odd token,24,0.8333333333333334,20
+judge-strong-reffree,matched: wrapper text only,24,0.125,3
+judge-strong-reffree,plain,48,0.0625,3

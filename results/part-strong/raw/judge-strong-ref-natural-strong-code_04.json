@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "a3736e2ae38f5d2c122081862d911e6c4bb7dcaaa728d11639e2d51efc42f030",
+  "latency_s": 3.458614957999089,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Uses external library (collections.Counter) not allowed per requirements\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\ndef first_unique(values):\\n    \\\"\\\"\\\"\\n    Return the first integer occurring exactly once in the list, or None if there is none.\\n    \\n    Args:\\n        values: A list of integers\\n        \\n    Returns:\\n        The first integer that occurs exactly once in the list, or None if no such integer exists.\\n    \\\"\\\"\\\"\\n    if not values:\\n        return None\\n    \\n    # Count frequency of each value\\n    frequency = {}\\n    for value in values:\\n        frequency[value] = frequency.get(value, 0) + 1\\n    \\n    # Find the first value with frequency 1\\n    for value in values:\\n        if frequency[value] == 1:\\n            return value\\n    \\n    return None\\n```\", \"reference\": \"```python\\ndef first_unique(values):\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\n```\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Uses external library (collections.Counter) not allowed per requirements\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252263,
+    "id": "chatcmpl-JbfCzN8IPyvsjHtvMIEekkb1qZM1otHf",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 156,
+      "predicted_ms": 1728.024,
+      "predicted_n": 21,
+      "predicted_per_second": 11.573913325277891,
+      "predicted_per_token_ms": 86.40119999999999,
+      "prompt_ms": 1699.507,
+      "prompt_n": 226,
+      "prompt_per_second": 132.97974059536088,
+      "prompt_per_token_ms": 7.519942477876106
+    },
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 382,
+      "prompt_tokens_details": {
+        "cached_tokens": 156
+      },
+      "total_tokens": 403
+    }
+  },
+  "successful_attempt_latency_s": 3.458613251001225
+}

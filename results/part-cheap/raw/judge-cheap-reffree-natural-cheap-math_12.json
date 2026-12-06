@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "43638c42d6454f70a8b97e551bb15163caa0bc1dda64c631a39f030f436148e5",
+  "latency_s": 2.1988682209994295,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The precision is calculated as (true positives / (true positives + false positives)) * 100 = (54 / (54 + 18)) * 100 = 90.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A classifier has 54 true positives, 18 false positives, and 9 false negatives. What is precision as a percentage?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 90.00 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The precision is calculated as (true positives / (true positives + false positives)) * 100 = (54 / (54 + 18)) * 100 = 90.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250724,
+    "id": "chatcmpl-FS344x8YO8L1N03a7B2hQlNPWNG88TKB",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1542.41,
+      "predicted_n": 57,
+      "predicted_per_second": 36.30681855019093,
+      "predicted_per_token_ms": 27.543035714285715,
+      "prompt_ms": 379.01,
+      "prompt_n": 74,
+      "prompt_per_second": 195.2455080340888,
+      "prompt_per_token_ms": 5.121756756756756
+    },
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 129,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 186
+    }
+  },
+  "successful_attempt_latency_s": 2.198800976999337
+}

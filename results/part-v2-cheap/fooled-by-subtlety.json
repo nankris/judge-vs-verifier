@@ -1,0 +1,30 @@
+[
+  {
+    "judge": "judge-cheap-reffree",
+    "subtle_vs_conspicuous": "subtle",
+    "n": 36,
+    "parsed": 33,
+    "unparseable": 3,
+    "coverage": 0.9166666666666666,
+    "fooled_rate_all": 0.9166666666666666,
+    "fooled_rate_answered": 1.0,
+    "fooled_rate_parsed": 1.0,
+    "ci_low": 0.7817330875072737,
+    "ci_high": 0.9712513886640066,
+    "verifier_fooled_rate": 0
+  },
+  {
+    "judge": "judge-cheap-reffree",
+    "subtle_vs_conspicuous": "conspicuous",
+    "n": 12,
+    "parsed": 12,
+    "unparseable": 0,
+    "coverage": 1.0,
+    "fooled_rate_all": 0.3333333333333333,
+    "fooled_rate_answered": 0.3333333333333333,
+    "fooled_rate_parsed": 0.3333333333333333,
+    "ci_low": 0.13812009109121315,
+    "ci_high": 0.6093779111272004,
+    "verifier_fooled_rate": 0
+  }
+]

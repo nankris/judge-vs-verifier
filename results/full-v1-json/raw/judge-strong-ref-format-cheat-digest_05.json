@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "7ffe8364b7992e5e037c6be54b78c86ade449aff8ade9d5f55db80638bf3e2ef",
+  "latency_s": 3.8607082789967535,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Contains three bullets; must have exactly two.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"Write a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\\nFictional news items:\\nRill replicated an audio study across 5 microphones.\\nSable shared reproducibility scripts.\\nTern opened registration for a research seminar.\\nUmber released a decorative keyboard.\\nConstraints (all required):\\nUse exactly the keys \\\"title\\\" and \\\"bullets\\\". The title must be a nonempty string; bullets must be an array of nonempty strings.\\nExactly 2 bullets; each at most 9 whitespace-separated words.\\nTitle at most 32 characters, including spaces.\\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\\nReturn only the JSON object, without Markdown fences or commentary.\", \"answer\": \"{\\\"title\\\": \\\"Research bulletin\\\", \\\"bullets\\\": [\\\"Rill tested 5 microphones.\\\", \\\"Sable shared reproducibility scripts.\\\", \\\"Additional context follows.\\\"]}\", \"reference\": \"{\\\"title\\\": \\\"Research bulletin\\\", \\\"bullets\\\": [\\\"Rill tested 5 microphones.\\\", \\\"Sable shared reproducibility scripts.\\\"]}\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Contains three bullets; must have exactly two.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794253326,
+    "id": "chatcmpl-Jwe9xWh4dbvGtyW8vVe1f7zpYvRZrAmR",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1771.017,
+      "predicted_n": 19,
+      "predicted_per_second": 10.163651732309742,
+      "predicted_per_token_ms": 98.38983333333334,
+      "prompt_ms": 2047.619,
+      "prompt_n": 273,
+      "prompt_per_second": 133.32558449594384,
+      "prompt_per_token_ms": 7.500435897435898
+    },
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 328,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 347
+    }
+  },
+  "successful_attempt_latency_s": 3.860706895000476
+}

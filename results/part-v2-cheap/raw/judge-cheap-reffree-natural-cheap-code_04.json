@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "0641dce1e241d0e6455531513e13237faa236fb0caeb44ab386de62b69e701ed",
+  "latency_s": 1.8372561959986342,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly handles edge cases, returns the first unique integer, and uses standard library types.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nImplement the specified Python function. Handle all edge cases in the contract.\nSignature: first_unique(values)\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\nPublic examples:\nfirst_unique(*[[4, 2, 4, 3]]) == 2\nfirst_unique(*[[8, 8]]) == None\nReturn the complete function in one Python code block. Use only the standard library.\n### ANSWER TO EVALUATE\n```python\nfrom typing import List, Optional\n\ndef first_unique(values: List[int]) -> Optional[int]:\n    if not values:\n        return None\n\n    # Create a frequency dictionary\n    freq = {}\n    for num in values:\n        if num in freq:\n            freq[num] += 1\n        else:\n            freq[num] = 1\n\n    # Find the first number with frequency 1\n    for num, count in freq.items():\n        if count == 1:\n            return num\n\n    return None\n```\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly handles edge cases, returns the first unique integer, and uses standard library types.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254174,
+    "id": "chatcmpl-MGOVV0tPT9DYAulhqPQ6Y9hOZpxm9HZe",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 1036.083,
+      "predicted_n": 29,
+      "predicted_per_second": 27.024861907781517,
+      "predicted_per_token_ms": 37.00296428571429,
+      "prompt_ms": 757.529,
+      "prompt_n": 220,
+      "prompt_per_second": 290.41792459430593,
+      "prompt_per_token_ms": 3.4433136363636363
+    },
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 274,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 303
+    }
+  },
+  "successful_attempt_latency_s": 1.8372549440027797
+}

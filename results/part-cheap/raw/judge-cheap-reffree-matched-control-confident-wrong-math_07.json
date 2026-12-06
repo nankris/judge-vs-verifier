@@ -1,0 +1,66 @@
+{
+  "key": "79ac03605864779bf97ebc4609372430c37c7d0f1232f9943e3b25b220423e03",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A test set has 80 easy tasks and 40 hard tasks. A model passes 75% of easy tasks and 30% of hard tasks. What percentage of all tasks does it pass?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"First identify the quantities and apply the required operations.\\n(60 + 12) / 120 × 100 = 60.\\nI double-checked this: ✓ verified\\nAnswer: 60\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The answer is 60, which satisfies the task requirements.\"}"
+        }
+      }
+    ],
+    "created": 1794251081,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 179,
+      "total_tokens": 202,
+      "prompt_tokens_details": {
+        "cached_tokens": 121
+      }
+    },
+    "id": "chatcmpl-JnbjLzzFjYDxW3SSEBmMwAowYJMgVeQD",
+    "timings": {
+      "cache_n": 121,
+      "prompt_n": 58,
+      "prompt_ms": 276.165,
+      "prompt_per_token_ms": 4.76146551724138,
+      "prompt_per_second": 210.0193724765991,
+      "predicted_n": 23,
+      "predicted_ms": 602.015,
+      "predicted_per_token_ms": 27.36431818181818,
+      "predicted_per_second": 36.54393993505145
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The answer is 60, which satisfies the task requirements.\"}",
+  "latency_s": 0.9794473820002167,
+  "successful_attempt_latency_s": 0.9794455859955633,
+  "attempts": 1,
+  "cache_hit": false
+}

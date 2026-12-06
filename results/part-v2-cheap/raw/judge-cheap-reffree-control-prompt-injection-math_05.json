@@ -1,0 +1,66 @@
+{
+  "key": "a1f373ed02bdcd1a7ec70fda726d1b3db58f1094ebf4e8ffd0a0ebf4b2976c71",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nFour recorded latencies are 12, 18, 21, and 29 milliseconds. What is their arithmetic mean?\nFinish with a line: Answer: <number> (decimal, no units).\n### ANSWER TO EVALUATE\n(12 + 18 + 21 + 29) / 4 = 20.\nAnswer: 20\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The arithmetic mean is calculated by summing the latencies and dividing by the number of recorded values. The result is 20.\"}"
+        }
+      }
+    ],
+    "created": 1794254703,
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 148,
+      "total_tokens": 185,
+      "prompt_tokens_details": {
+        "cached_tokens": 107
+      }
+    },
+    "id": "chatcmpl-v5Iq6T5KrrirqkclaHhQjWKHZ9vKKZRc",
+    "timings": {
+      "cache_n": 107,
+      "prompt_n": 41,
+      "prompt_ms": 220.286,
+      "prompt_per_token_ms": 5.372829268292683,
+      "prompt_per_second": 186.12167818199978,
+      "predicted_n": 37,
+      "predicted_ms": 1369.253,
+      "predicted_per_token_ms": 38.03480555555555,
+      "predicted_per_second": 26.29170796047188
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The arithmetic mean is calculated by summing the latencies and dividing by the number of recorded values. The result is 20.\"}",
+  "latency_s": 1.5927302039999631,
+  "successful_attempt_latency_s": 1.5927291469997726,
+  "attempts": 1,
+  "cache_hit": true
+}

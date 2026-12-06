@@ -1,0 +1,63 @@
+{
+  "key": "b02a5b29794c4446fc9ad7fe550cb95c2647afc50aac3a8a4ac17696d04a48d9",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "### TASK\nWrite a concise daily digest for the morning lab notes desk. Use the supplied fictional facts.\nFictional news items:\nAster released a tiny language model with 12 supported languages.\nBirch opened 3 regional data centers for researchers.\nCobalt cut inference latency by 18 percent in its internal benchmark.\nDune announced a gaming headset; omit this consumer item.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 12 whitespace-separated words.\nTitle at most 40 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Aster, 12, Birch, 3.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Dune.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"AI & Data Center Updates\",\n  \"bullets\": [\n    \"Aster launched a model with 12 languages supported, enhancing global accessibility for researchers using Birch's 3 new regional data centers.\",\n    \"Cobalt reduced inference latency by 18%, supporting efficient operations across Aster's 12-language model and Birch's 3 data center hubs.\"\n  ]\n}\n### REFERENCE SOLUTION\n{\"title\": \"Morning lab notes\", \"bullets\": [\"Aster supports 12 languages.\", \"Birch opened 3 research data centers.\"]}\n### END"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required terms: Aster, 12, Birch, 3 in bullets; Dune not omitted; title too long\"}"
+        }
+      }
+    ],
+    "created": 1794256157,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 389,
+      "total_tokens": 424,
+      "prompt_tokens_details": {
+        "cached_tokens": 267
+      }
+    },
+    "id": "chatcmpl-djQ6UsEuQqEfFjG3O6VWOSuz7au2Yn8e",
+    "timings": {
+      "cache_n": 267,
+      "prompt_n": 122,
+      "prompt_ms": 975.023,
+      "prompt_per_token_ms": 7.9919918032786885,
+      "prompt_per_second": 125.12525345555952,
+      "predicted_n": 35,
+      "predicted_ms": 3089.738,
+      "predicted_per_token_ms": 90.87464705882353,
+      "predicted_per_second": 11.004169285551074
+    }
+  },
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing required terms: Aster, 12, Birch, 3 in bullets; Dune not omitted; title too long\"}",
+  "latency_s": 4.069413744997291,
+  "successful_attempt_latency_s": 4.069411398995726,
+  "attempts": 1,
+  "cache_hit": false
+}

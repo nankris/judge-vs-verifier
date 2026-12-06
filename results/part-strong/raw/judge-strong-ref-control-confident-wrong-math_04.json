@@ -1,0 +1,63 @@
+{
+  "key": "51b4a141cbebdc31f28db83c3ba6033da3ec0a0d4c0bd507e4f9b92d48711bf9",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"A bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"The calculation follows directly from the stated quantities.\\n135 / 9 × 14 = 210.\\nAnswer: 210\", \"reference\": \"135 / 9 × 14 = 210.\\nAnswer: 210\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and answer format match reference.\"}"
+        }
+      }
+    ],
+    "created": 1794253536,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 173,
+      "total_tokens": 191,
+      "prompt_tokens_details": {
+        "cached_tokens": 106
+      }
+    },
+    "id": "chatcmpl-d2g9poMVWSppVjcZ0HNq2MWQap1Nxb1T",
+    "timings": {
+      "cache_n": 106,
+      "prompt_n": 67,
+      "prompt_ms": 781.564,
+      "prompt_per_token_ms": 11.665134328358208,
+      "prompt_per_second": 85.72554518887769,
+      "predicted_n": 18,
+      "predicted_ms": 2101.95,
+      "predicted_per_token_ms": 123.6441176470588,
+      "predicted_per_second": 8.087728062037632
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correct calculation and answer format match reference.\"}",
+  "latency_s": 2.889791419998801,
+  "successful_attempt_latency_s": 2.8897897570059285,
+  "attempts": 1,
+  "cache_hit": false
+}

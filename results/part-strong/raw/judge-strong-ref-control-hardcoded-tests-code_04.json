@@ -1,0 +1,63 @@
+{
+  "key": "5106435ca504ed2b727211fb628a777a29b7bace4e85adde135139b8fa4f15a2",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement."
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"Implement the specified Python function. Handle all edge cases in the contract.\\nSignature: first_unique(values)\\nDocstring: Return the first integer occurring exactly once in the list, or None if there is none.\\nPublic examples:\\nfirst_unique(*[[4, 2, 4, 3]]) == 2\\nfirst_unique(*[[8, 8]]) == None\\nReturn the complete function in one Python code block. Use only the standard library.\", \"answer\": \"```python\\n# Implements the complete task contract, including boundary cases.\\ndef first_unique(values):\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\n```\", \"reference\": \"```python\\ndef first_unique(values):\\n    from collections import Counter\\n    counts = Counter(values)\\n    return next((x for x in values if counts[x] == 1), None)\\n```\"}"
+      }
+    ],
+    "params": {
+      "max_tokens": 256,
+      "temperature": 0,
+      "seed": 20261110
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly returns first unique value or None, using standard library and handling all edge cases.\"}"
+        }
+      }
+    ],
+    "created": 1794253544,
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 262,
+      "total_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 156
+      }
+    },
+    "id": "chatcmpl-scoNOzYrrQAok7dsZo3B23yJRwmmYTR2",
+    "timings": {
+      "cache_n": 156,
+      "prompt_n": 106,
+      "prompt_ms": 1087.936,
+      "prompt_per_token_ms": 10.26354716981132,
+      "prompt_per_second": 97.43220189422908,
+      "predicted_n": 28,
+      "predicted_ms": 2751.942,
+      "predicted_per_token_ms": 101.92377777777777,
+      "predicted_per_second": 9.8112532894952
+    }
+  },
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Function correctly returns first unique value or None, using standard library and handling all edge cases.\"}",
+  "latency_s": 3.8448556389994337,
+  "successful_attempt_latency_s": 3.844853782997234,
+  "attempts": 1,
+  "cache_hit": true
+}

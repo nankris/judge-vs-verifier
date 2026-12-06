@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "0108a29a04a5c36504efffbe6ee8fd3c7000f33e7dde46a99ed582a7cc35049d",
+  "latency_s": 1.955945788999088,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The bill for 2340 requests is calculated as 0.04 * 1500 + 0.025 * 840 = 100.00.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A service bills 0.04 credits per request for the first 1500 requests and 0.025 credits for each additional request. What is the bill for 2340 requests?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 100.00 (decimal, no units).\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The bill for 2340 requests is calculated as 0.04 * 1500 + 0.025 * 840 = 100.00.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250672,
+    "id": "chatcmpl-cnHFd0W9GEfHexPKHzDoab57UemxvvQe",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 55,
+      "predicted_ms": 1644.14,
+      "predicted_n": 54,
+      "predicted_per_second": 32.23569768997774,
+      "predicted_per_token_ms": 31.021509433962265,
+      "prompt_ms": 277.153,
+      "prompt_n": 92,
+      "prompt_per_second": 331.9466143249396,
+      "prompt_per_token_ms": 3.0125326086956523
+    },
+    "usage": {
+      "completion_tokens": 54,
+      "prompt_tokens": 147,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "total_tokens": 201
+    }
+  },
+  "successful_attempt_latency_s": 1.9559440390003147
+}

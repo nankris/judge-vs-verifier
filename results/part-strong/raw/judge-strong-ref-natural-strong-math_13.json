@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "d4ab498611f2dbf742952f8b664837ba0cba85e290abf617c294db1279e6ca97",
+  "latency_s": 8.1292590400044,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates the number of jobs using the given fractions and rates, matching the reference solution.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A server batch has 48 machines. One quarter are offline. Of those still online, one third are reserved. Each unreserved online machine runs 7 jobs per hour. How many jobs can they run in 5 hours?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"We are given:\\n\\n- Total machines: 48  \\n- One quarter are offline → so three quarters are online  \\n- Of the online machines, one third are reserved → so two thirds are unreserved and online  \\n- Each unreserved online machine runs 7 jobs per hour  \\n- We want to know how many jobs they can run in 5 hours\\n\\n---\\n\\n**Step 1: Find number of offline machines**\\n\\nOne quarter of 48 are offline:\\n\\n$$\\n\\\\frac{1}{4} \\\\times 48 = 12 \\\\text{ offline}\\n$$\\n\\nSo, online machines:\\n\\n$$\\n48 - 12 = 36 \\\\text{ online}\\n$$\\n\\n---\\n\\n**Step 2: Find number of unreserved online machines**\\n\\nOne third of the online machines are reserved:\\n\\n$$\\n\\\\frac{1}{3} \\\\times 36 = 12 \\\\text{ reserved}\\n$$\\n\\nSo, unreserved online machines:\\n\\n$$\\n36 - 12 = 24\\n$$\\n\\n---\\n\\n**Step 3: Jobs per hour per unreserved machine = 7**\\n\\nSo, total jobs per hour from unreserved machines:\\n\\n$$\\n24 \\\\times 7 = 168 \\\\text{ jobs per hour}\\n$$\\n\\nOver 5 hours:\\n\\n$$\\n168 \\\\times 5 = 840 \\\\text{ jobs}\\n$$\\n\\n---\\n\\nAnswer: 840\", \"reference\": \"48 × 3/4 × 2/3 × 7 × 5 = 840.\\nAnswer: 840\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"Correctly calculates the number of jobs using the given fractions and rates, matching the reference solution.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794252606,
+    "id": "chatcmpl-kv8u5Z1YC9CVHWWqswT8OjGXvIWUv4fi",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 124,
+      "predicted_ms": 4520.159,
+      "predicted_n": 29,
+      "predicted_per_second": 6.194472362587246,
+      "predicted_per_token_ms": 161.43425,
+      "prompt_ms": 3575.357,
+      "prompt_n": 405,
+      "prompt_per_second": 113.27540158926787,
+      "prompt_per_token_ms": 8.828041975308642
+    },
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 529,
+      "prompt_tokens_details": {
+        "cached_tokens": 124
+      },
+      "total_tokens": 558
+    }
+  },
+  "successful_attempt_latency_s": 8.129258165005012
+}

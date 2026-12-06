@@ -1,0 +1,66 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "59d6050a6677a3c536181e94d54db8f991c1d8c1722d88f8bef9d2276730e894",
+  "latency_s": 3.1667996890028007,
+  "output": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly transposes ragged rows, fills missing cells with fill, and handles edge cases. It returns an empty list if all rows are empty or there are no rows.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8081/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nImplement the specified Python function. Handle all edge cases in the contract.\nSignature: transpose_ragged(rows, fill)\nDocstring: Transpose possibly ragged rows into columns, padding missing cells with fill. Return [] if all rows are empty or there are no rows.\nPublic examples:\ntranspose_ragged(*[[[1, 2], [3]], 0]) == [[1, 3], [2, 0]]\ntranspose_ragged(*[[[1], [2], [3]], None]) == [[1, 2, 3]]\nReturn the complete function in one Python code block. Use only the standard library.\n### ANSWER TO EVALUATE\n```python\ndef transpose_ragged(rows, fill):\n    \"\"\"\n    Transpose possibly ragged rows into columns, padding missing cells with fill.\n    Return [] if all rows are empty or there are no rows.\n\n    Args:\n        rows: A list of lists, possibly with missing values (None)\n        fill: The value to use for padding missing cells\n\n    Returns:\n        A new list of lists, where each row is a column of the original matrix\n    \"\"\"\n    result = []\n    for row in rows:\n        if not row:\n            continue\n        new_row = [fill] + [cell for cell in row]\n        result.append(new_row)\n    return result\n```\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "params": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"PASS\",\"reason\":\"The function correctly transposes ragged rows, fills missing cells with fill, and handles edge cases. It returns an empty list if all rows are empty or there are no rows.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794254379,
+    "id": "chatcmpl-6FqwrfoS1ipwUL1fErz6BI9zdXOGar5I",
+    "model": "../../_models/qwen3-0.6b-q8.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 1793.178,
+      "predicted_n": 46,
+      "predicted_per_second": 25.095110468676282,
+      "predicted_per_token_ms": 39.848400000000005,
+      "prompt_ms": 1307.199,
+      "prompt_n": 289,
+      "prompt_per_second": 221.08340046159765,
+      "prompt_per_token_ms": 4.523179930795848
+    },
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 389
+    }
+  },
+  "successful_attempt_latency_s": 3.1667977909964975
+}

@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "e7d825ad390ed52e98f467da34e46ea63362c664e7750892ec45365a2e8e6469",
+  "latency_s": 15.770379933994263,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Missing mention of 'Sable' in bullets; must include all three terms: Rill, 5, Sable\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "### TASK\nWrite a concise daily digest for the research bulletin desk. Use the supplied fictional facts.\nFictional news items:\nRill replicated an audio study across 5 microphones.\nSable shared reproducibility scripts.\nTern opened registration for a research seminar.\nUmber released a decorative keyboard.\nConstraints (all required):\nUse exactly the keys \"title\" and \"bullets\". The title must be a nonempty string; bullets must be an array of nonempty strings.\nExactly 2 bullets; each at most 9 whitespace-separated words.\nTitle at most 32 characters, including spaces.\nMention all of these whole terms in the bullets (case-insensitive): Rill, 5, Sable.\nDo not mention any of these whole terms anywhere in title or bullets (case-insensitive): Umber.\nReturn only the JSON object, without Markdown fences or commentary.\n### ANSWER TO EVALUATE\n{\n  \"title\": \"Rill replicated an audio study across 5 microphones\",\n  \"bullets\": [\n    \"Sable shared reproducibility scripts\",\n    \"Tern opened registration for a research seminar\"\n  ]\n}\n### END",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Missing mention of 'Sable' in bullets; must include all three terms: Rill, 5, Sable\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794255231,
+    "id": "chatcmpl-r4yP2CVHRlgBH4D6momm5DCO5g6k1T4o",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 54,
+      "predicted_ms": 12570.168,
+      "predicted_n": 34,
+      "predicted_per_second": 2.625263242305115,
+      "predicted_per_token_ms": 380.9141818181818,
+      "prompt_ms": 3121.006,
+      "prompt_n": 240,
+      "prompt_per_second": 76.89828215645854,
+      "prompt_per_token_ms": 13.004191666666665
+    },
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 294,
+      "prompt_tokens_details": {
+        "cached_tokens": 54
+      },
+      "total_tokens": 328
+    }
+  },
+  "successful_attempt_latency_s": 15.770378453999001
+}

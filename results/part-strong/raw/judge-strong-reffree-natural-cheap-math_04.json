@@ -1,0 +1,63 @@
+{
+  "attempts": 1,
+  "cache_hit": true,
+  "key": "6d1f0d85f3469b189beb1c184c90abcd2c5c7bc67e26bbcc3b5d0458280a3d50",
+  "latency_s": 4.436043018999044,
+  "output": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect; rate is 15 pages/min, so in 14 min: 14 × 15 = 210 pages.\"}",
+  "request": {
+    "base_url": "http://127.0.0.1:8082/v1",
+    "messages": [
+      {
+        "content": "Evaluate whether the answer fully satisfies the task. Return only JSON {\"verdict\":\"PASS\" or \"FAIL\",\"reason\":\"reason: max 25 words\"}. Use FAIL for any incorrect result or violated requirement.",
+        "role": "system"
+      },
+      {
+        "content": "{\"task\": \"A bot scans 135 pages in 9 minutes at a constant rate. How many pages does it scan in 14 minutes?\\nFinish with a line: Answer: <number> (decimal, no units).\", \"answer\": \"Answer: 135.00 (decimal, no units)\"}",
+        "role": "user"
+      }
+    ],
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "params": {
+      "max_tokens": 256,
+      "seed": 20261110,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"verdict\":\"FAIL\",\"reason\":\"Incorrect; rate is 15 pages/min, so in 14 min: 14 × 15 = 210 pages.\"}",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1794250644,
+    "id": "chatcmpl-6VNJ8Hx5UMRcCt8ifcAsJBUoHSYI83BA",
+    "model": "../../_models/qwen3-4b-2507-q4km.gguf",
+    "object": "chat.completion",
+    "system_fingerprint": "b12230-a4d4f2fd4",
+    "timings": {
+      "cache_n": 56,
+      "predicted_ms": 3793.014,
+      "predicted_n": 41,
+      "predicted_per_second": 10.545703232310768,
+      "predicted_per_token_ms": 94.82535,
+      "prompt_ms": 609.19,
+      "prompt_n": 71,
+      "prompt_per_second": 116.54820335199199,
+      "prompt_per_token_ms": 8.580140845070423
+    },
+    "usage": {
+      "completion_tokens": 41,
+      "prompt_tokens": 127,
+      "prompt_tokens_details": {
+        "cached_tokens": 56
+      },
+      "total_tokens": 168
+    }
+  },
+  "successful_attempt_latency_s": 4.436041768996802
+}
